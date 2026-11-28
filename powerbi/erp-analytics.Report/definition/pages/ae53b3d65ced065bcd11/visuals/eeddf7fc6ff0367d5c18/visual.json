@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "eeddf7fc6ff0367d5c18",
   "position": {
-    "x": 513.83677130044839,
-    "y": 433.93721973094171,
+    "x": 513.5162094763092,
+    "y": 433.61596009975062,
     "z": 0,
-    "height": 272.76053811659193,
-    "width": 756.29058295964126,
+    "height": 272.91770573566083,
+    "width": 755.91022443890267,
     "tabOrder": 0
   },
   "visual": {
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "dim_product.category",
-              "nativeQueryRef": "category",
-              "active": true
+              "nativeQueryRef": "Category",
+              "active": true,
+              "displayName": "Category"
             }
           ]
         },
@@ -90,6 +91,24 @@
             }
           }
         }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "fill": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "visualContainerObjects": {
@@ -109,6 +128,18 @@
                   "Value": "'center'"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -120,6 +151,19 @@
               "expr": {
                 "Literal": {
                   "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "51D"
                 }
               }
             }

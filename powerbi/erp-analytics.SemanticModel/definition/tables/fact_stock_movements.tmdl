@@ -11,7 +11,7 @@ table fact_stock_movements
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	measure 'Days of Stock Cover' = ```
+	measure 'Days of Stock Cover' =
 
 			VAR _lastSalesDateKey = MAX(fact_sales[date_key])
 			VAR _lastSalesDate = LOOKUPVALUE('dim_date'[date], 'dim_date'[date_key], _lastSalesDateKey)
@@ -24,7 +24,6 @@ table fact_stock_movements
 			VAR _avgDaily = DIVIDE(_units30d, 30)
 			RETURN
 			DIVIDE([Stock On Hand], _avgDaily)
-			```
 		formatString: #,0
 		lineageTag: b5e67000-833f-4c65-bdc5-ed492f027877
 

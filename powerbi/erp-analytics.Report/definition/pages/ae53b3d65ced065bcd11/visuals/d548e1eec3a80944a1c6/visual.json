@@ -1,12 +1,12 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "d548e1eec3a80944a1c6",
   "position": {
-    "x": 9.5238095238095237,
-    "y": 179.04761904761904,
+    "x": 9.8753117206982548,
+    "y": 178.65336658354113,
     "z": 3000,
-    "height": 239.04761904761904,
-    "width": 495.23809523809524,
+    "height": 245.98503740648377,
+    "width": 494.66334164588528,
     "tabOrder": 3000
   },
   "visual": {
@@ -209,6 +209,18 @@
                   "Value": "false"
                 }
               }
+            },
+            "strokeColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 2,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
             }
           }
         }
@@ -255,6 +267,44 @@
               "expr": {
                 "Literal": {
                   "Value": "'Revenue Trend by Month'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "51D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "border": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }

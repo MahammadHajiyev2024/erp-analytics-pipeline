@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "9e0c48968660b4f715c5",
+  "position": {
+    "x": 0,
+    "y": 5.6843418860808015E-14,
+    "z": 4000,
+    "height": 207.38154613466332,
+    "width": 241.49625935162095,
+    "tabOrder": 4000
+  },
+  "visualGroup": {
+    "displayName": "Overview Tile",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "8e994d9c87167d458a82"
+}

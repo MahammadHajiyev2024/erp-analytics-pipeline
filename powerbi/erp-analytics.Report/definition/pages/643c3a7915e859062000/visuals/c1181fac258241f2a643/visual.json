@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "c1181fac258241f2a643",
   "position": {
-    "x": 40.399002493765586,
-    "y": 158.00498753117208,
+    "x": 52.069825436408976,
+    "y": 184.03990024937656,
     "z": 2000,
-    "height": 33.333333333333336,
-    "width": 1200,
-    "tabOrder": 2000
+    "height": 42.19451371571072,
+    "width": 1175.1620947630922,
+    "tabOrder": 3000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,52 @@
               {
                 "textRuns": [
                   {
-                    "value": "ERP Analytics Capstone — an end-to-end pipeline from ERPNext through Databricks, dbt, and Power BI.",
+                    "value": "ERP Analytics Dashboard",
                     "textStyle": {
-                      "fontSize": "14pt"
+                      "fontWeight": "bold",
+                      "fontSize": "20pt",
+                      "color": "#3fa8d4"
                     }
                   }
                 ],
                 "horizontalTextAlignment": "center"
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'ERP Analytics Dashboard'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "68D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
