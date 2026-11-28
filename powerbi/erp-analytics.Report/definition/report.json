@@ -40,7 +40,14 @@
           "expanded": {
             "expr": {
               "Literal": {
-                "Value": "false"
+                "Value": "true"
+              }
+            }
+          },
+          "visible": {
+            "expr": {
+              "Literal": {
+                "Value": "true"
               }
             }
           }
@@ -73,6 +80,36 @@
           "name": "filter08692906675424605.png",
           "path": "filter08692906675424605.png",
           "type": "Image"
+        },
+        {
+          "name": "icon-financial-report-7a1c2d.svg",
+          "path": "icon-financial-report-7a1c2d.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon-inventory-7a1c2d.svg",
+          "path": "icon-inventory-7a1c2d.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon-overview-7a1c2d.svg",
+          "path": "icon-overview-7a1c2d.svg",
+          "type": "Image"
+        },
+        {
+          "name": "icon-sales-7a1c2d.svg",
+          "path": "icon-sales-7a1c2d.svg",
+          "type": "Image"
+        },
+        {
+          "name": "light-blue-3d-abstract-wave-pa5588708628135753.jpg",
+          "path": "light-blue-3d-abstract-wave-pa5588708628135753.jpg",
+          "type": "Image"
+        },
+        {
+          "name": "light-blue-3d-abstract-wave-pa9207102001462526.jpg",
+          "path": "light-blue-3d-abstract-wave-pa9207102001462526.jpg",
+          "type": "Image"
         }
       ]
     }
@@ -83,6 +120,7 @@
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
     "useEnhancedTooltips": true,
+    "filterPaneHiddenInEditMode": true,
     "useDefaultAggregateDisplayName": true
   },
   "linguisticSchemaSyncVersion": 2

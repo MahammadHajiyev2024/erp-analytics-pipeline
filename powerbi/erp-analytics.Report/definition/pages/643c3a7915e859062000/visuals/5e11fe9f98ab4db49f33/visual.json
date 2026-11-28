@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "5e11fe9f98ab4db49f33",
   "position": {
-    "x": 40.399002493765586,
-    "y": 69.127182044887775,
-    "z": 1000,
-    "height": 77.206982543640891,
-    "width": 1199.4014962593517,
-    "tabOrder": 1000
+    "x": 52.069825436408976,
+    "y": 107.73067331670822,
+    "z": 3000,
+    "height": 76.309226932668324,
+    "width": 1175.1620947630922,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -22,13 +22,49 @@
                     "value": "Maple Home & Gift Ltd",
                     "textStyle": {
                       "fontWeight": "bold",
-                      "fontSize": "36pt"
+                      "fontSize": "40pt",
+                      "color": "#cccccc"
                     }
                   }
                 ],
                 "horizontalTextAlignment": "center"
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Maple Home & Gift Ltd'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "62D"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]

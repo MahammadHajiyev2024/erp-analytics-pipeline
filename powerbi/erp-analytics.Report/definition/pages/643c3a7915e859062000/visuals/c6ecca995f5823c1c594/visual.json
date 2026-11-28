@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "c6ecca995f5823c1c594",
+  "position": {
+    "x": 316.9277879744231,
+    "y": 0.1060280993602305,
+    "z": 5000,
+    "height": 207.27551803530315,
+    "width": 232.91548565271393,
+    "tabOrder": 6000
+  },
+  "visualGroup": {
+    "displayName": "Sales Tile",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "8e994d9c87167d458a82"
+}

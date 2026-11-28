@@ -22,9 +22,32 @@ Growth %` itself are excluded — both are described in their own page sections 
 
 ---
 
+## 0. Home
+
+Landing page, not one of the 4 KPI pages above — a navigation entry point, intentionally styled
+as a bolder "cover page" rather than matching the data pages' utilitarian look, since it's usually
+the first thing a portfolio reviewer judges.
+
+| Visual | Fields | Notes |
+|---|---|---|
+| Hero image | full-page background photo | Generic data/network imagery (Pixabay Content License, free for commercial use) rather than literal retail photography — ties to the "ERP Analytics" branding and this report's existing blue/network visual language (the Overview page's Azure Map, the pill-nav's accent blue) |
+| Dark overlay | solid `#0F172A` shape, ~48% transparency, full page | Sits between the photo and the text/cards so white type stays readable regardless of what's underneath |
+| Title / subtitle | "Maple Home & Gift Ltd" (white, bold, 40pt) + "ERP Analytics Dashboard" (`#3FA8D4`, bold, 20pt) | Shortened from the previous one-sentence technical pipeline description — landing-page copy favors a short tagline over doc-style prose |
+| 4 nav cards | Overview / Sales / Inventory / Financial Report, each an `actionButton` with a thin-line icon (Tabler Icons, MIT license) + label, `PageNavigation` link to its page | All 4 share one dark `#1E293B` card body; each gets its own bright bottom accent bar instead of a differently-colored body — blue `#3FA8D4` (Overview, reusing the pill-nav's existing accent), green `#4ADE80` (Sales, reusing the trend-arrow "good" color), amber `#F59E0B` (Inventory), purple `#8B5CF6` (Financial Report) |
+
+The shared pill-style page-navigator tab bar (present on all 4 data pages) is deliberately **not**
+on Home — with 4 big nav cards already doing the primary navigation job, a second row of tab links
+above them would be redundant clutter on this page specifically.
+
+---
+
 ## 1. Overview
 
 **Purpose:** company-wide landing page — the first thing a portfolio visitor sees.
+
+Canvas uses the same light-blue abstract wave photo as the Home hero (Pixabay Content License,
+free for commercial use) as a subtle full-page background; cards and charts were given background
+transparency so the photo reads through behind them without hurting legibility.
 
 | Visual | Fields | Notes |
 |---|---|---|

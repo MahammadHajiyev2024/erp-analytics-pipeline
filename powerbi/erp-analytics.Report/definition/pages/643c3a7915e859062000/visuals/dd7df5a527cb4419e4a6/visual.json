@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "dd7df5a527cb4419e4a6",
+  "position": {
+    "x": 625.27480224993917,
+    "y": 0.1060280993602305,
+    "z": 6000,
+    "height": 207.27551803530315,
+    "width": 240.14154942651055,
+    "tabOrder": 7000
+  },
+  "visualGroup": {
+    "displayName": "Inventory Tile",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "8e994d9c87167d458a82"
+}

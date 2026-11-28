@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "f282dedc1b9be518f432",
+  "position": {
+    "x": 940.84788029925187,
+    "y": 0,
+    "z": 7000,
+    "height": 207.38154613466338,
+    "width": 234.31421446384036,
+    "tabOrder": 5000
+  },
+  "visualGroup": {
+    "displayName": "Financial Report Tile",
+    "groupMode": "ScaleMode"
+  },
+  "parentGroupName": "8e994d9c87167d458a82"
+}
