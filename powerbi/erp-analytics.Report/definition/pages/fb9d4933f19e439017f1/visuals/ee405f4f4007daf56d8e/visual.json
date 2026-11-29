@@ -510,6 +510,34 @@
           }
         },
         {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Seasonal Index vs Benchmark Label"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_sales.Seasonal Index",
+            "id": "field-7f3a9c82-1d5e-4b96-8a2c-6e4f9b1d3a7c",
+            "order": 0
+          }
+        },
+        {
           "properties": {},
           "selector": {
             "data": [
@@ -995,6 +1023,36 @@
               }
             ],
             "metadata": "fact_sales.Total Units Sold"
+          }
+        },
+        {
+          "properties": {
+            "valueFontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Seasonal Index vs Benchmark Color"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_sales.Seasonal Index"
           }
         },
         {
