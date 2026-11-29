@@ -231,56 +231,56 @@ table _Measures
 			```
 		lineageTag: 61dd2269-ab25-43ba-93ca-d223dd30baeb
 
-	measure 'Days Sales Outstanding YoY Label' = ```
+	measure 'Days Sales Outstanding YoY Label' =
 
-			        VAR _Val = [Days Sales Outstanding YoY Growth %]
-			        VAR _Arrow = SWITCH(TRUE(), _Val > 0, "▲ ", _Val < 0, "▼ ", "")
-			        RETURN
-			        IF(ISBLANK(_Val), "YoY: N/A", "YoY: " & _Arrow & FORMAT(_Val, "+0.0%;-0.0%;0.0%"))
-			```
+			VAR _Target = 45
+			VAR _Val = [Days Sales Outstanding] - _Target
+			VAR _Arrow = SWITCH(TRUE(), _Val > 0, "▲ ", _Val < 0, "▼ ", "")
+			RETURN
+			IF(ISBLANK([Days Sales Outstanding]), BLANK(), "Target: " & _Arrow & FORMAT(_Val, "+0.0;-0.0;0.0") & "d")
 		lineageTag: b58a9486-4535-402e-9075-7ff7a8f882c4
 
-	measure 'Days Sales Outstanding YoY Color' = ```
+	measure 'Days Sales Outstanding YoY Color' =
 
-			        VAR _Val = [Days Sales Outstanding YoY Growth %]
-			        RETURN
-			        SWITCH(TRUE(), _Val < 0, "#4ADE80", _Val > 0, "#F87171", "#A3A3A3")
-			```
+			VAR _Target = 45
+			VAR _Val = [Days Sales Outstanding] - _Target
+			RETURN
+			SWITCH(TRUE(), _Val < 0, "#4ADE80", _Val > 0, "#F87171", "#A3A3A3")
 		lineageTag: 5bbfacdf-5536-4cbc-b1e3-eaa346a44d64
 
-	measure 'Accounts Receivable YoY Label' = ```
-
-			        VAR _Val = [Accounts Receivable YoY Growth %]
-			        VAR _Arrow = SWITCH(TRUE(), _Val > 0, "▲ ", _Val < 0, "▼ ", "")
-			        RETURN
-			        IF(ISBLANK(_Val), "YoY: N/A", "YoY: " & _Arrow & FORMAT(_Val, "+0.0%;-0.0%;0.0%"))
-			```
+	measure 'Accounts Receivable YoY Label' = ""
 		lineageTag: 10edd7ff-0463-454e-bd42-1b7b3f72952b
 
-	measure 'Accounts Receivable YoY Color' = ```
-
-			        VAR _Val = [Accounts Receivable YoY Growth %]
-			        RETURN
-			        SWITCH(TRUE(), _Val < 0, "#4ADE80", _Val > 0, "#F87171", "#A3A3A3")
-			```
+	measure 'Accounts Receivable YoY Color' = "#A3A3A3"
 		lineageTag: 4b593c49-b251-4029-8abc-e9d1cb20b4d5
 
-	measure 'Overdue % YoY Label' = ```
+	measure 'Overdue % YoY Label' =
 
-			        VAR _Val = [Overdue % YoY Change]
-			        VAR _Arrow = SWITCH(TRUE(), _Val > 0, "▲ ", _Val < 0, "▼ ", "")
-			        RETURN
-			        IF(ISBLANK(_Val), "YoY: N/A", "YoY: " & _Arrow & FORMAT(_Val, "+0.0\p\p;-0.0\p\p;0.0\p\p"))
-			```
+			VAR _Target = 0.2
+			VAR _Val = ROUND(([Overdue %] - _Target) * 100, 1)
+			VAR _Arrow = SWITCH(TRUE(), _Val > 0, "▲ ", _Val < 0, "▼ ", "")
+			RETURN
+			IF(ISBLANK([Overdue %]), BLANK(), "Target: " & _Arrow & FORMAT(_Val, "+0.0\p\p;-0.0\p\p;0.0\p\p"))
 		lineageTag: a4488e0f-caf8-4214-bcac-03a686284e0a
 
-	measure 'Overdue % YoY Color' = ```
+	measure 'Overdue % YoY Color' =
 
-			        VAR _Val = [Overdue % YoY Change]
-			        RETURN
-			        SWITCH(TRUE(), _Val < 0, "#4ADE80", _Val > 0, "#F87171", "#A3A3A3")
-			```
+			VAR _Target = 0.2
+			VAR _Val = [Overdue %] - _Target
+			RETURN
+			SWITCH(TRUE(), _Val < 0, "#4ADE80", _Val > 0, "#F87171", "#A3A3A3")
 		lineageTag: 1c2aa6a6-a635-40d7-883e-c0b5e11a31c8
+
+	measure 'Seasonal Index vs Benchmark Label' =
+
+			VAR _Val = ROUND(([Seasonal Index] - 1) * 100, 1)
+			VAR _Arrow = SWITCH(TRUE(), _Val > 0, "▲ ", _Val < 0, "▼ ", "")
+			RETURN
+			IF(ISBLANK([Seasonal Index]), BLANK(), "vs avg: " & _Arrow & FORMAT(_Val, "+0.0%;-0.0%;0.0%"))
+		lineageTag: 604747ee-8694-45a5-ba11-1f7ec06dc5c9
+
+	measure 'Seasonal Index vs Benchmark Color' = "#A3A3A3"
+		lineageTag: 550d4efc-66c3-49dc-9c89-9d1c7c8454df
 
 	column Column1
 		dataType: string
