@@ -1,0 +1,39 @@
+table 'Customer Loyalty Tiers'
+	lineageTag: 2e7344bb-5081-4ed9-aa93-8fdc547ff34e
+
+	column 'Loyalty Tier'
+		lineageTag: 7536dcbe-3ecf-407c-83a5-05ee1afeddf2
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Loyalty Tier]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: 5ff0d6da-bcc8-47be-abab-d1185e0a3ef8
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Customer Loyalty Tiers' = calculated
+		mode: import
+		source = ```
+
+				DATATABLE(
+				    "Loyalty Tier", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        { "One-Time (1 Order)",      1 },
+				        { "Occasional (2–4 Orders)", 2 },
+				        { "Regular (5–10 Orders)",   3 },
+				        { "VIP (11+ Orders)",        4 }
+				    }
+				)
+
+				```
+
+	annotation PBI_Id = 54a12f0c646946b0acb6f665126e5716

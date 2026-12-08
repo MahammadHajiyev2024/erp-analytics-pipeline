@@ -24,25 +24,24 @@ table fact_receivables
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 8ecb3fcc-7376-4ee1-8329-77fd14d66b56
 
-	measure 'Dynamic Order Volume' =
+	measure 'Dynamic Order Volume' = ```
 
-			VAR CurrentMin = MIN('Order Tiers'[Min])
-			VAR CurrentMax = MAX('Order Tiers'[Max])
-			-- This reads your slicer toggle. If nothing is selected, it defaults to GBP.
-			VAR SelectedCurrency = SELECTEDVALUE('Currency'[Currency], "GBP")
-
+			VAR _CurrentMin = MIN('Order Tiers'[Min])
+			VAR _CurrentMax = MAX('Order Tiers'[Max])
 			RETURN
-			CALCULATE(
-			    DISTINCTCOUNT(fact_receivables[invoice_id]),
+			COUNTROWS(
 			    FILTER(
-			        fact_receivables,
-			        IF(
-			            SelectedCurrency = "USD",
-			            fact_receivables[invoice_amount_usd] >= CurrentMin && fact_receivables[invoice_amount_usd] < CurrentMax,
-			            fact_receivables[invoice_amount_gbp] >= CurrentMin && fact_receivables[invoice_amount_gbp] < CurrentMax
-			        )
+			        CALCULATETABLE(
+			            VALUES(fact_sales[invoice_id]),
+			            fact_sales[quantity] > 0
+			        ),
+			        VAR _OrderAmt = CALCULATE([Net Revenue], fact_sales[quantity] > 0)
+			        RETURN
+			            _OrderAmt >= _CurrentMin && _OrderAmt < _CurrentMax
 			    )
 			)
+
+			```
 		formatString: #,0.0
 		lineageTag: a92b51a1-c4fb-4ed0-ac63-4eb74e0eaf75
 

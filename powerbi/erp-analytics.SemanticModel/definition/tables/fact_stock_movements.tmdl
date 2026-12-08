@@ -11,19 +11,34 @@ table fact_stock_movements
 
 		annotation PBI_FormatHint = {"isDecimal":true}
 
-	measure 'Days of Stock Cover' =
+	measure 'Days of Stock Cover' = ```
 
-			VAR _lastSalesDateKey = MAX(fact_sales[date_key])
-			VAR _lastSalesDate = LOOKUPVALUE('dim_date'[date], 'dim_date'[date_key], _lastSalesDateKey)
-			VAR _units30d =
+			VAR _globalLastDateKey =
+			    CALCULATE(
+			        MAX(fact_sales[date_key]),
+			        REMOVEFILTERS(fact_sales),
+			        REMOVEFILTERS('dim_product'),
+			        REMOVEFILTERS('dim_customer')
+			    )
+			VAR _globalLastDate =
+			    LOOKUPVALUE('dim_date'[date], 'dim_date'[date_key], _globalLastDateKey)
+			VAR _grossUnits30d =
 			    CALCULATE(
 			        SUM(fact_sales[quantity]),
+			        fact_sales[quantity] > 0,
 			        REMOVEFILTERS('dim_date'),
-			        DATESINPERIOD('dim_date'[date], _lastSalesDate, -30, DAY)
+			        DATESINPERIOD('dim_date'[date], _globalLastDate, -30, DAY)
 			    )
-			VAR _avgDaily = DIVIDE(_units30d, 30)
+			VAR _avgDaily = DIVIDE(_grossUnits30d, 30, 0)
+			VAR _stock = [Stock On Hand]
 			RETURN
-			DIVIDE([Stock On Hand], _avgDaily)
+			    IF(
+			        _stock <= 0 || _avgDaily <= 0,
+			        BLANK(),
+			        DIVIDE(_stock, _avgDaily)
+			    )
+
+			```
 		formatString: #,0
 		lineageTag: b5e67000-833f-4c65-bdc5-ed492f027877
 
@@ -109,6 +124,79 @@ table fact_stock_movements
 			DIVIDE(_Current - _Prior, _Prior)
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 588a846a-cb71-4f82-a767-7efcda409be0
+
+	measure 'Stock Value by Cover Tier' = ```
+
+			VAR _SelectedTier = SELECTEDVALUE('Stock Cover Tiers'[SortOrder])
+			VAR _RecentSellingProducts =
+			    CALCULATETABLE(
+			        VALUES(fact_sales[product_key]),
+			        DATESINPERIOD('dim_date'[date], MAX('dim_date'[date]), -90, DAY)
+			    )
+			RETURN
+			SUMX(
+			    VALUES(dim_product[product_key]),
+			    VAR _ProdKey  = dim_product[product_key]
+			    VAR _StockVal = [Stock Value On Hand]
+			    VAR _Cover    = [Days of Stock Cover]
+			    VAR _ProductTier =
+			        SWITCH(
+			            TRUE(),
+			            ISBLANK(_StockVal) || _StockVal <= 0, BLANK(),
+			            NOT (_ProdKey IN _RecentSellingProducts), 4,
+			            ISBLANK(_Cover) || _Cover > 365, 3,
+			            _Cover > 180, 2,
+			            1
+			        )
+			    RETURN
+			        IF(
+			            _StockVal > 0 && (ISBLANK(_SelectedTier) || _ProductTier = _SelectedTier),
+			            _StockVal
+			        )
+			)
+
+			```
+		lineageTag: 42399a20-2c34-4ea4-9aa6-6f191696f075
+
+		formatStringDefinition =
+				SWITCH(
+				    SELECTEDVALUE('Currency'[Currency], "GBP"),
+				    "USD", "$#,0.0",
+				    "£#,0.0"
+				)
+
+	measure 'SKU Count by Cover Tier' = ```
+
+			VAR _SelectedTier = SELECTEDVALUE('Stock Cover Tiers'[SortOrder])
+			VAR _RecentSellingProducts =
+			    CALCULATETABLE(
+			        VALUES(fact_sales[product_key]),
+			        DATESINPERIOD('dim_date'[date], MAX('dim_date'[date]), -90, DAY)
+			    )
+			RETURN
+			COUNTROWS(
+			    FILTER(
+			        VALUES(dim_product[product_key]),
+			        VAR _ProdKey  = dim_product[product_key]
+			        VAR _StockVal = [Stock Value On Hand]
+			        VAR _Cover    = [Days of Stock Cover]
+			        VAR _ProductTier =
+			            SWITCH(
+			                TRUE(),
+			                ISBLANK(_StockVal) || _StockVal <= 0, BLANK(),
+			                NOT (_ProdKey IN _RecentSellingProducts), 4,
+			                ISBLANK(_Cover) || _Cover > 365, 3,
+			                _Cover > 180, 2,
+			                1
+			            )
+			        RETURN
+			            _StockVal > 0 && (ISBLANK(_SelectedTier) || _ProductTier = _SelectedTier)
+			    )
+			)
+
+			```
+		formatString: #,0
+		lineageTag: b5670352-722f-4560-9ad6-ad98187b9309
 
 	column date_key
 		dataType: int64
