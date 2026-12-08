@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "63f15e59c015835e40c8",
   "position": {
-    "x": 9.6430493273542588,
-    "y": 433.93721973094171,
+    "x": 9.8753117206982548,
+    "y": 433.61596009975062,
     "z": 2000,
-    "height": 274.13811659192822,
-    "width": 494.55067264573989,
+    "height": 272.91770573566083,
+    "width": 494.66334164588528,
     "tabOrder": 2000
   },
   "visual": {
@@ -349,8 +349,53 @@
             }
           }
         }
+      ],
+      "lockAspect": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "a0adca5a138ece9a24cf",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim_customer"
+              }
+            },
+            "Property": "segment"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "491140a8cfb47bf2fe2f",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_sales"
+              }
+            },
+            "Property": "Net Revenue"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

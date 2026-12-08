@@ -1,16 +1,16 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "f066cd976c0cde3d903b",
   "position": {
-    "x": 9.8753117206982548,
-    "y": 433.61596009975062,
+    "x": 10.773067331670823,
+    "y": 431.82044887780546,
     "z": 5000,
-    "height": 272.91770573566083,
-    "width": 495.56109725685786,
+    "height": 272,
+    "width": 495,
     "tabOrder": 5000
   },
   "visual": {
-    "visualType": "barChart",
+    "visualType": "columnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "Order Tiers.Tier Name",
-              "nativeQueryRef": "Tier Name",
-              "active": true
+              "nativeQueryRef": "Tier",
+              "active": true,
+              "displayName": "Tier"
             }
           ]
         },
@@ -46,7 +47,8 @@
                 }
               },
               "queryRef": "fact_receivables.Dynamic Order Volume",
-              "nativeQueryRef": "Dynamic Order Volume"
+              "nativeQueryRef": "Order Volume",
+              "displayName": "Order Volume"
             }
           ]
         }
@@ -79,7 +81,7 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
@@ -87,6 +89,13 @@
               "expr": {
                 "Literal": {
                   "Value": "'Number of Orders'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -99,14 +108,14 @@
             "showAxisTitle": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "false"
                 }
               }
             },
             "titleText": {
               "expr": {
                 "Literal": {
-                  "Value": "'Amount Spent per Order ($/£)'"
+                  "Value": "'($/£)'"
                 }
               }
             },
@@ -114,6 +123,80 @@
               "expr": {
                 "Literal": {
                   "Value": "9D"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "30L"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "ribbonBands": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "dataPoint": [
+        {
+          "properties": {
+            "borderShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "borderColorMatchFill": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelOverflow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "enableValueDataLabel": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "labelContentLayout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'SingleLine'"
                 }
               }
             }
@@ -136,6 +219,18 @@
               "expr": {
                 "Literal": {
                   "Value": "'center'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": -0.2
+                    }
+                  }
                 }
               }
             }
@@ -161,8 +256,53 @@
             }
           }
         }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "51D"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "c80f31a48bea3ae029b8",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Order Tiers"
+              }
+            },
+            "Property": "Tier Name"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "6966b6b2c45a477e9aae",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_receivables"
+              }
+            },
+            "Property": "Dynamic Order Volume"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

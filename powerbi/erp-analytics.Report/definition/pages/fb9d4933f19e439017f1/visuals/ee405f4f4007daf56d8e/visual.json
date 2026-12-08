@@ -510,34 +510,6 @@
           }
         },
         {
-          "properties": {
-            "value": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Seasonal Index vs Benchmark Label"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "fact_sales.Seasonal Index",
-            "id": "field-7f3a9c82-1d5e-4b96-8a2c-6e4f9b1d3a7c",
-            "order": 0
-          }
-        },
-        {
           "properties": {},
           "selector": {
             "data": [
@@ -1037,36 +1009,6 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Seasonal Index vs Benchmark Color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "fact_sales.Seasonal Index"
-          }
-        },
-        {
-          "properties": {
-            "valueFontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
                       "Property": "Total Orders YoY Color"
                     }
                   }
@@ -1306,6 +1248,17 @@
                   "Value": "18D"
                 }
               }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E2E8F0'"
+                    }
+                  }
+                }
+              }
             }
           },
           "selector": {
@@ -1326,6 +1279,19 @@
           },
           "selector": {
             "metadata": "fact_stock_movements.Slow-Moving Stock Value"
+          }
+        }
+      ],
+      "fillCustom": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
           }
         }
       ]
@@ -1439,7 +1405,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -1457,7 +1423,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "51D"
                 }
               }
             }

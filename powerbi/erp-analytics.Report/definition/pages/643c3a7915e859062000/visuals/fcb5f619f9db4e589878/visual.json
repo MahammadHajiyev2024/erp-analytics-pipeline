@@ -56,24 +56,10 @@
                 }
               }
             },
-            "rightMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "12L"
-                }
-              }
-            },
             "iconSize": {
               "expr": {
                 "Literal": {
                   "Value": "40D"
-                }
-              }
-            },
-            "leftMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             },
@@ -84,10 +70,24 @@
                 }
               }
             },
+            "rightMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "42L"
+                }
+              }
+            },
+            "leftMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "27L"
+                }
+              }
+            },
             "bottomMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "0L"
+                  "Value": "95L"
                 }
               }
             }
@@ -143,13 +143,6 @@
                 }
               }
             },
-            "leftMargin": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
-                }
-              }
-            },
             "horizontalAlignment": {
               "expr": {
                 "Literal": {
@@ -160,21 +153,35 @@
             "verticalAlignment": {
               "expr": {
                 "Literal": {
-                  "Value": "'bottom'"
+                  "Value": "'top'"
                 }
               }
             },
             "topMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "6L"
+                  "Value": "40L"
                 }
               }
             },
             "bottomMargin": {
               "expr": {
                 "Literal": {
-                  "Value": "40L"
+                  "Value": "10L"
+                }
+              }
+            },
+            "rightMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
+            },
+            "leftMargin": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
                 }
               }
             }

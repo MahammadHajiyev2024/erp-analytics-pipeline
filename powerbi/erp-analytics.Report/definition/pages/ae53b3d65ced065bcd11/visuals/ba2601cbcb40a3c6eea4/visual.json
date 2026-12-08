@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "ba2601cbcb40a3c6eea4",
   "position": {
     "x": 1141.9451371571072,
@@ -34,7 +34,7 @@
                 "name": {
                   "expr": {
                     "Literal": {
-                      "Value": "'filter.png'"
+                      "Value": "'funnel.png'"
                     }
                   }
                 },
@@ -43,7 +43,7 @@
                     "ResourcePackageItem": {
                       "PackageName": "RegisteredResources",
                       "PackageType": 1,
-                      "ItemName": "filter08692906675424605.png"
+                      "ItemName": "funnel6802524183356874.png"
                     }
                   }
                 },
@@ -114,7 +114,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Filter'"
+                  "Value": "'Filter '"
                 }
               }
             },
@@ -129,6 +129,17 @@
               "expr": {
                 "Literal": {
                   "Value": "'left'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#CBD5E1'"
+                    }
+                  }
                 }
               }
             }
@@ -164,6 +175,26 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "fill": [
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#1E3A5F'"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
           }
         }
       ]
@@ -216,6 +247,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Filter Button'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

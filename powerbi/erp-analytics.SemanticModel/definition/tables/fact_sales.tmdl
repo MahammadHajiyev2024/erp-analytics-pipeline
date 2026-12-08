@@ -109,7 +109,12 @@ table fact_sales
 		formatString: #,0.0
 		lineageTag: 4f455bfa-d364-486e-aff1-90b3f5713e99
 
-	measure 'Total Orders' = DISTINCTCOUNT(fact_sales[invoice_id])
+	measure 'Total Orders' =
+
+			CALCULATE(
+			    DISTINCTCOUNT(fact_sales[invoice_id]),
+			    fact_sales[quantity] > 0
+			)
 		formatString: #,0.0
 		lineageTag: 8b1fad0c-65e3-46f9-a6a1-78e80789cf6f
 

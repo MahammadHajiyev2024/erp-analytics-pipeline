@@ -1,0 +1,25 @@
+table 'Last Refreshed'
+	lineageTag: 6d1b0ec2-0752-401b-93c2-391a4d9043bb
+
+	column 'Last Refreshed'
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 9d6e7d1f-a9dd-451c-9ed6-7d4dbee65282
+		summarizeBy: none
+		sourceColumn: Last Refreshed
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Last Refreshed' = m
+		mode: import
+		source =
+				let
+				    UtcNow = DateTimeZone.UtcNow(),
+				    LocalTime = DateTimeZone.SwitchZone(UtcNow, -6),
+				    AsTable = #table(type table [#"Last Refreshed" = datetime], {{DateTimeZone.RemoveZone(LocalTime)}})
+				in
+				    AsTable
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table

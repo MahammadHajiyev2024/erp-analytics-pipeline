@@ -1,0 +1,39 @@
+table 'ABC Classes'
+	lineageTag: 1c065462-9e2d-4456-9b0e-70fdf9b207df
+
+	column 'ABC Class'
+		lineageTag: db3f4b72-eafa-459d-a611-b3c45eb984a0
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ABC Class]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: f4eef73f-e123-419c-814a-39cdc639dd96
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'ABC Classes' = calculated
+		mode: import
+		source = ```
+
+				DATATABLE(
+				    "ABC Class", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        { "Class A (Top 80% Sales)",   1 },
+				        { "Class B (Next 15% Sales)",  2 },
+				        { "Class C (Bottom 5% Sales)", 3 },
+				        { "No Sales",                  4 }
+				    }
+				)
+
+				```
+
+	annotation PBI_Id = 35b696a5889c4ad5aa21e86e733275e3

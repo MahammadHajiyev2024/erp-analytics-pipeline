@@ -1,0 +1,39 @@
+table 'Stock Cover Tiers'
+	lineageTag: 6ee1ef3c-ce65-430b-b94b-a8331ed50182
+
+	column Tier
+		lineageTag: b8e8069d-4b54-4de3-a126-32759eebdcb8
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Tier]
+		sortByColumn: SortOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column SortOrder
+		formatString: 0
+		lineageTag: 9eb4cc83-329e-42d4-8415-0f9a91aae4eb
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [SortOrder]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Stock Cover Tiers' = calculated
+		mode: import
+		source = ```
+
+				DATATABLE(
+				    "Tier", STRING,
+				    "SortOrder", INTEGER,
+				    {
+				        { "Healthy (< 180d)",       1 },
+				        { "Elevated (180–365d)",    2 },
+				        { "Overstocked (365d+)",    3 },
+				        { "Slow-Moving (90d Idle)", 4 }
+				    }
+				)
+
+				```
+
+	annotation PBI_Id = e4bf933b23304bb58ededf0c18335636
