@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "17cff74a53df2615bc9c",
   "position": {
-    "x": 9.8753117206982548,
-    "y": 73.615960099750623,
+    "x": 10.15873015873016,
+    "y": 73.88167388167389,
     "z": 1000,
     "height": 91.428571428571431,
-    "width": 1001.9047619047618,
+    "width": 1002.0202020202021,
     "tabOrder": 1000
   },
   "visual": {
@@ -65,11 +65,25 @@
                       "Entity": "fact_receivables"
                     }
                   },
+                  "Property": "Overdue %"
+                }
+              },
+              "queryRef": "fact_receivables.Overdue %",
+              "nativeQueryRef": "Overdue %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_receivables"
+                    }
+                  },
                   "Property": "Days Sales Outstanding"
                 }
               },
               "queryRef": "fact_receivables.Days Sales Outstanding",
-              "nativeQueryRef": "Days Sales Outst.",
+              "nativeQueryRef": "Days Sales Outstanding",
               "displayName": "Days Sales Outst."
             },
             {
@@ -86,20 +100,6 @@
               "queryRef": "fact_receivables.Accounts Receivable",
               "nativeQueryRef": "Accounts Rec.",
               "displayName": "Accounts Rec."
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_receivables"
-                    }
-                  },
-                  "Property": "Overdue %"
-                }
-              },
-              "queryRef": "fact_receivables.Overdue %",
-              "nativeQueryRef": "Overdue %"
             }
           ]
         }
@@ -606,48 +606,7 @@
           }
         },
         {
-          "properties": {
-            "value": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Days Sales Outstanding YoY Label"
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 0
-                }
-              }
-            ],
-            "metadata": "fact_receivables.Days Sales Outstanding",
-            "id": "field-f11bc29e-6b8d-b8bf-c67c-fdda006dba30",
-            "order": 0
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Accounts Receivable YoY Label"
-                }
-              }
-            }
-          },
+          "properties": {},
           "selector": {
             "data": [
               {
@@ -686,7 +645,7 @@
                       "Entity": "_Measures"
                     }
                   },
-                  "Property": "Overdue % YoY Label"
+                  "Property": "Overdue % Target Label"
                 }
               }
             }
@@ -701,6 +660,34 @@
             ],
             "metadata": "fact_receivables.Overdue %",
             "id": "field-a645ac56-cd51-ba73-047e-2222af97d7bc",
+            "order": 0
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Days Sales Outstanding Target Label"
+                }
+              }
+            }
+          },
+          "selector": {
+            "data": [
+              {
+                "dataViewWildcard": {
+                  "matchingOption": 0
+                }
+              }
+            ],
+            "metadata": "fact_receivables.Days Sales Outstanding",
+            "id": "field-2c0eef56-2e9b-3d89-58d0-c240556ba504",
             "order": 0
           }
         }
@@ -1332,7 +1319,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Overdue % YoY Color"
+                      "Property": "Overdue % Target Color"
                     }
                   }
                 }
@@ -1392,7 +1379,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Days Sales Outstanding YoY Color"
+                      "Property": "Days Sales Outstanding Target Color"
                     }
                   }
                 }
@@ -1439,21 +1426,50 @@
             }
           },
           "selector": {
-            "metadata": "fact_receivables.Days Sales Outstanding"
+            "metadata": "fact_receivables.Accounts Receivable"
           }
-        },
+        }
+      ],
+      "fillCustom": [
         {
           "properties": {
-            "fontSize": {
+            "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "51D"
                 }
               }
             }
           },
           "selector": {
-            "metadata": "fact_receivables.Accounts Receivable"
+            "id": "default"
+          }
+        },
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "referenceLabelDetail": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_receivables.Days Sales Outstanding"
           }
         }
       ]
@@ -1567,7 +1583,7 @@
             "show": {
               "expr": {
                 "Literal": {
-                  "Value": "false"
+                  "Value": "true"
                 }
               }
             },
@@ -1585,7 +1601,7 @@
             "transparency": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "51D"
                 }
               }
             }

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "134f51ba55be41ebb206",
   "position": {
     "x": 1022.5436408977556,
@@ -30,7 +30,8 @@
                     },
                     "textStyle": {
                       "fontFamily": "Arial",
-                      "fontSize": "8pt"
+                      "fontSize": "8pt",
+                      "color": "#94a3b8"
                     }
                   }
                 ],
@@ -79,6 +80,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Filter Readout'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "51D"
                 }
               }
             }

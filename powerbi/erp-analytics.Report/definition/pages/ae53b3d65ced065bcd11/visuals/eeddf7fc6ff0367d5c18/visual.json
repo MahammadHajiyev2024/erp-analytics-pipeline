@@ -106,6 +106,87 @@
                   }
                 }
               }
+            },
+            "borderShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "borderColorMatchFill": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryAxis": [
+        {
+          "properties": {
+            "preferredCategoryWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "20D"
+                }
+              }
+            },
+            "initialScrollPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'start'"
+                }
+              }
+            },
+            "innerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "40L"
+                }
+              }
+            },
+            "outerPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
             }
           }
         }
@@ -118,7 +199,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Net Revenue by Product Category'"
+                  "Value": "'Top 7 Product Categories by Net Revenue'"
                 }
               }
             },
@@ -176,7 +257,7 @@
   "filterConfig": {
     "filters": [
       {
-        "name": "edcd162894b97219d7b1",
+        "name": "baee906fee15a570a779",
         "field": {
           "Column": {
             "Expression": {
@@ -184,7 +265,7 @@
                 "Entity": "dim_product"
               }
             },
-            "Property": "product_name"
+            "Property": "category"
           }
         },
         "type": "TopN",
@@ -217,7 +298,7 @@
                               "Source": "d"
                             }
                           },
-                          "Property": "product_name"
+                          "Property": "category"
                         },
                         "Name": "field"
                       }
@@ -237,7 +318,7 @@
                         }
                       }
                     ],
-                    "Top": 9
+                    "Top": 7
                   }
                 }
               },
@@ -261,65 +342,13 @@
                             "Source": "d"
                           }
                         },
-                        "Property": "product_name"
+                        "Property": "category"
                       }
                     }
                   ],
                   "Table": {
                     "SourceRef": {
                       "Source": "subquery"
-                    }
-                  }
-                }
-              }
-            }
-          ]
-        },
-        "howCreated": "User"
-      },
-      {
-        "name": "baee906fee15a570a779",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "dim_product"
-              }
-            },
-            "Property": "category"
-          }
-        },
-        "type": "Advanced",
-        "filter": {
-          "Version": 2,
-          "From": [
-            {
-              "Name": "d",
-              "Entity": "dim_product",
-              "Type": 0
-            }
-          ],
-          "Where": [
-            {
-              "Condition": {
-                "Not": {
-                  "Expression": {
-                    "Contains": {
-                      "Left": {
-                        "Column": {
-                          "Expression": {
-                            "SourceRef": {
-                              "Source": "d"
-                            }
-                          },
-                          "Property": "category"
-                        }
-                      },
-                      "Right": {
-                        "Literal": {
-                          "Value": "'Shipping'"
-                        }
-                      }
                     }
                   }
                 }

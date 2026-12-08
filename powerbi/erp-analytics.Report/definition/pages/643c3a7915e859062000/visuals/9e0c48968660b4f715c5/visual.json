@@ -3,15 +3,15 @@
   "name": "9e0c48968660b4f715c5",
   "position": {
     "x": 0,
-    "y": 5.6843418860808015E-14,
+    "y": 0,
     "z": 4000,
     "height": 207.38154613466332,
     "width": 241.49625935162095,
-    "tabOrder": 4000
+    "tabOrder": 3000
   },
   "visualGroup": {
     "displayName": "Overview Tile",
     "groupMode": "ScaleMode"
   },
-  "parentGroupName": "8e994d9c87167d458a82"
+  "parentGroupName": "0b550e9612c323acd5fb"
 }

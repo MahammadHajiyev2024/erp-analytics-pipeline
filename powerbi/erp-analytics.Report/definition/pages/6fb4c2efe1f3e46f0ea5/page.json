@@ -5,6 +5,41 @@
   "displayOption": "FitToPage",
   "height": 720,
   "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "image": {
+            "image": {
+              "name": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'light-blue-3d-abstract-wave-pattern.jpg'"
+                  }
+                }
+              },
+              "url": {
+                "expr": {
+                  "ResourcePackageItem": {
+                    "PackageName": "RegisteredResources",
+                    "PackageType": 1,
+                    "ItemName": "light-blue-3d-abstract-wave-pa6306761000806312.jpg"
+                  }
+                }
+              },
+              "scaling": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'Normal'"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
   "visualInteractions": [
     {
       "source": "c0cf2b4df4d3c75a458b",
@@ -24,6 +59,21 @@
     {
       "source": "d07e1c8e568b2877762a",
       "target": "b82525f52ca1800c25b8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "97eda07f45bf3f5c4d9b",
+      "target": "b82525f52ca1800c25b8",
+      "type": "DataFilter"
+    },
+    {
+      "source": "97eda07f45bf3f5c4d9b",
+      "target": "c0cf2b4df4d3c75a458b",
+      "type": "DataFilter"
+    },
+    {
+      "source": "97eda07f45bf3f5c4d9b",
+      "target": "d07e1c8e568b2877762a",
       "type": "DataFilter"
     }
   ]
