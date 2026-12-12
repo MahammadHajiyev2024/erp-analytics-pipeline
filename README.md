@@ -4,26 +4,22 @@
 
 End-to-end analytics pipeline: ERPNext REST API → Airflow → Databricks medallion lakehouse → dbt → Power BI.
 
-> **Status:** Work in progress. Phases 0 to 9 are complete: requirements, architecture, environment setup, continuous integration, the ERPNext source system, two years of verified historical data, a business activity simulator that keeps the company trading daily, a Databricks lakehouse, the extraction/bronze layer, and Airflow orchestration. Phase 10 is fully done: dbt's Silver layer (6 staging models) and Gold layer (4 dimensions, 4 facts — the constellation schema). Phase 11, Power BI reporting, is underway: the semantic model (10 relationships, 14 DAX measures, row-level security for two sales territories) and all 5 report pages (Overview, Managing Director, Sales Manager, Inventory Manager, Finance Manager) are built, recently rebuilt with a standardized KPI-card layout and fixed cross-page filter-navigation bugs. Still to come: screenshots, a demo GIF, and Phase 12.
+> **Status:** Work in progress. Phases 0 to 9 are complete: requirements, architecture, environment setup, continuous integration, the ERPNext source system, two years of verified historical data, a business activity simulator that keeps the company trading daily, a Databricks lakehouse, the extraction/bronze layer, and Airflow orchestration. Phase 10 is fully done: dbt's Silver layer (6 staging models) and Gold layer (4 dimensions, 4 facts — the constellation schema). Phase 11, Power BI reporting, is done: a semantic model with 10 relationships, 87 DAX measures, and row-level security for two sales territories, feeding 5 report pages (Home, Overview, Sales, Inventory, Financial Report) with a GBP/USD currency toggle and a shared filter panel. Still to come: Phase 12, documentation and demo.
 
 ## Overview
 
-Maple Home & Gift Ltd is a UK-based online wholesaler of home decor and giftware. It's a
-company I built for this project, based on a real UK online retailer whose anonymized
-transactions make up the UCI Online Retail II dataset. That sales history runs through a
-self-hosted ERPNext instance as Maple's books, enriched with macroeconomic data from the FRED
-API. Maple keeps its books in British pounds (GBP) and reports in US dollars (USD) to its
-US parent company, using daily FRED exchange rates, like most multinationals do.
+Maple Home & Gift Ltd is a UK-based online wholesaler of home decor and giftware, a company I
+built for this project from the real, anonymized transactions in the UCI Online Retail II
+dataset. Its sales history runs through a self-hosted ERPNext instance as Maple's books, kept in
+British pounds (GBP) and reported in US dollars (USD) to a US parent company using daily FRED
+exchange rates. A custom ELT pipeline pulls that data through ERPNext's REST API, loads it into
+a Databricks lakehouse, and transforms it through bronze, silver, and gold layers with dbt to
+feed Power BI dashboards. Everything runs in Docker and is orchestrated by Airflow, so the whole
+environment can be rebuilt with one command.
 
-From there, a custom ELT pipeline pulls business data out of ERPNext through its REST API,
-loads it into a Databricks lakehouse, and transforms it through bronze, silver, and gold
-layers with dbt. The gold layer feeds Power BI dashboards. Everything runs in Docker and is
-orchestrated by Airflow, from the daily business simulation through to the dashboard refresh,
-so the whole environment can be rebuilt with one command.
-
-*Maple Home & Gift and its parent company are fictional, and all activity after the historical
-period is simulated. The sales history itself is real, anonymized data (UCI Online Retail II),
-with dates shifted forward; costs are simulated.*
+<sub><i>Maple Home &amp; Gift and its parent company are fictional, and all activity after the
+historical period is simulated. The sales history itself is real, anonymized data (UCI Online
+Retail II), with dates shifted forward. Costs are simulated.</i></sub>
 
 ## About Maple
 
@@ -57,6 +53,27 @@ Naming rules for tables, columns, and code are in [conventions](docs/conventions
 
 The star schema, with the grain of each table, is in [data model](docs/data-model.md).
 
+## Dashboards
+
+Five Power BI pages built on the gold layer: **Home** (navigation), **Overview** (company-wide
+KPIs), **Sales**, **Inventory**, and **Financial Report**. KPI cards compare against last year
+or a target, and the report switches between GBP and USD.
+
+<img width="900" alt="Tour of the five dashboard pages" src="https://github.com/user-attachments/assets/4213c7b1-f49f-4b24-946c-f4e1b25581c1" />
+
+**Page interactions and currency toggle:** navigating between pages and switching the report
+between GBP (Maple's books) and USD (parent-company reporting), converted with daily FRED
+exchange rates.
+
+https://github.com/user-attachments/assets/f46e1148-2aea-4953-99cc-0bef442420bf
+
+**Filter panel:** year, segment, country, and category filters that carry across pages.
+
+https://github.com/user-attachments/assets/229a5c10-d44c-4eb8-8fd4-75c389f10c6b
+
+The report is saved in Power BI's text-based project format (PBIP) under [`powerbi/`](powerbi/),
+so every visual and DAX measure is reviewable in git.
+
 ## Project Structure
 
 ```
@@ -64,6 +81,9 @@ bootstrap/    One-time load of historical data into ERPNext
 simulator/    Generates daily business activity in ERPNext
 extractors/   Pull data from the ERPNext and FRED APIs
 loaders/      Write raw data to the Databricks bronze layer
+dags/         Airflow DAGs that run the daily pipeline
+dbt/          dbt project: silver and gold models and their tests
+powerbi/      Power BI semantic model and report (PBIP format)
 tests/        Unit tests for the Python code
 docs/         Architecture and design decisions
 common/       Code shared by several parts, such as the ERPNext API client
@@ -130,7 +150,7 @@ Full reasoning for every decision is in [`docs/design-decisions.md`](docs/design
 - [x] Phase 8: Extraction and bronze layer
 - [x] Phase 9: Airflow orchestration
 - [x] Phase 10: dbt silver and gold layers
-- [ ] Phase 11: Power BI reporting (semantic model and report pages done; screenshots and demo GIF still to come)
+- [x] Phase 11: Power BI reporting
 - [ ] Phase 12: Documentation and demo
 
 ## Data Sources
