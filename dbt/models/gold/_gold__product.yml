@@ -12,7 +12,92 @@ models:
           - unique
           - not_null
 
+  - name: dim_product_abc
+    columns:
+      - name: product_key
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_product')
+                field: product_key
+      - name: abc_sort
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4]
+                quote: false
+      - name: abc_class
+        tests:
+          - not_null
+
 unit_tests:
+  - name: test_abc_class_boundaries_and_trailing_12_month_window
+    model: dim_product_abc
+    description: >
+      Cumulative shares land exactly on 0.80 (A) and 0.95 (B); a sale older than 12 months
+      before the latest sale and a product whose return cancels its sale both become No Sales.
+    given:
+      - input: ref('fact_sales')
+        format: sql
+        rows: |
+          select 20240601 as date_key, 1 as product_key, 50.0 as net_amount_gbp
+          union all select 20240601, 2, 30.0
+          union all select 20240601, 3, 15.0
+          union all select 20240601, 4, 5.0
+          union all select 20230601, 5, 500.0
+          union all select 20240601, 6, 10.0
+          union all select 20240601, 6, -10.0
+      - input: ref('dim_date')
+        format: sql
+        rows: |
+          select to_date('2024-06-01') as `date`, 20240601 as date_key
+          union all
+          select to_date('2023-06-01') as `date`, 20230601 as date_key
+      - input: ref('dim_product')
+        format: sql
+        rows: |
+          select 1 as product_key union all select 2 union all select 3
+          union all select 4 union all select 5 union all select 6 union all select 7
+    expect:
+      rows:
+        - {product_key: 1, abc_sort: 1, abc_class: "Class A (Top 80% Sales)"}
+        - {product_key: 2, abc_sort: 1, abc_class: "Class A (Top 80% Sales)"}
+        - {product_key: 3, abc_sort: 2, abc_class: "Class B (Next 15% Sales)"}
+        - {product_key: 4, abc_sort: 3, abc_class: "Class C (Bottom 5% Sales)"}
+        - {product_key: 5, abc_sort: 4, abc_class: "No Sales"}
+        - {product_key: 6, abc_sort: 4, abc_class: "No Sales"}
+        - {product_key: 7, abc_sort: 4, abc_class: "No Sales"}
+
+  - name: test_abc_top_product_is_class_a_even_above_80_percent_and_ties_break_on_key
+    model: dim_product_abc
+    description: >
+      The top seller is always Class A even when it alone is over 80% of revenue (the DAX
+      rule). Two products tied on revenue are ordered by product_key, lower key first.
+    given:
+      - input: ref('fact_sales')
+        format: sql
+        rows: |
+          select 20240601 as date_key, 1 as product_key, 90.0 as net_amount_gbp
+          union all select 20240601, 3, 5.0
+          union all select 20240601, 2, 5.0
+      - input: ref('dim_date')
+        format: sql
+        rows: |
+          select to_date('2024-06-01') as `date`, 20240601 as date_key
+      - input: ref('dim_product')
+        format: sql
+        rows: |
+          select 1 as product_key union all select 2 union all select 3
+    expect:
+      rows:
+        - {product_key: 1, abc_sort: 1}
+        - {product_key: 2, abc_sort: 2}
+        - {product_key: 3, abc_sort: 3}
+
+
   - name: test_maps_item_group_to_category_and_casts_is_stock_item_to_boolean
     model: dim_product
     overrides:
