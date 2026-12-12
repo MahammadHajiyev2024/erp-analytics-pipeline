@@ -4,8 +4,8 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 1455.6300204952577,
-        "y": 5.0280829723497673
+        "x": 2608.7369465241941,
+        "y": 0
       },
       "nodes": [
         {
@@ -208,6 +208,19 @@
           "nodeLineageTag": "6d1b0ec2-0752-401b-93c2-391a4d9043bb",
           "size": {
             "height": 104,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3426,
+            "y": 383
+          },
+          "nodeIndex": "dim_product_abc",
+          "nodeLineageTag": "f7756f38-4b47-48bb-80b0-53eb5e1c3686",
+          "size": {
+            "height": 152,
             "width": 234
           },
           "zIndex": 0

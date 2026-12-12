@@ -60,7 +60,7 @@ with navigation. Overview gives the Managing Director company-wide KPIs. Sales,
 Inventory, and Financial Report each serve one manager. KPI cards show the change against
 last year, or against a target where there's no prior-year data.
 
-https://github.com/user-attachments/assets/3c12713d-1590-4eb2-b9e9-e4f9c873bccf
+https://github.com/user-attachments/assets/4cade25b-9a4d-4824-9e0b-8fac862ede8b
 
 ---
 
