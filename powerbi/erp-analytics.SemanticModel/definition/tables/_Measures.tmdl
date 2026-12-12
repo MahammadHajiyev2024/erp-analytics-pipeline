@@ -354,54 +354,18 @@ table _Measures
 			IF(
 			    ISBLANK(_SelectedClass),
 			    [Stock Value On Hand],
-			    VAR _SellingProducts =
-			        FILTER(
-			            ADDCOLUMNS(
-			                VALUES(dim_product[product_key]),
-			                "@Rev", [Net Revenue]
-			            ),
-			            [@Rev] > 0
+			    CALCULATE(
+			        [Stock Value On Hand],
+			        KEEPFILTERS(
+			            TREATAS(
+			                CALCULATETABLE(
+			                    VALUES(dim_product_abc[product_key]),
+			                    dim_product_abc[abc_sort] = _SelectedClass
+			                ),
+			                dim_product[product_key]
+			            )
 			        )
-			    VAR _TotalRev = SUMX(_SellingProducts, [@Rev])
-			    VAR _StockedProducts =
-			        FILTER(
-			            ADDCOLUMNS(
-			                VALUES(dim_product[product_key]),
-			                "@StockVal", [Stock Value On Hand],
-			                "@Rev", [Net Revenue]
-			            ),
-			            [@StockVal] > 0
-			        )
-			    RETURN
-			        SUMX(
-			            _StockedProducts,
-			            VAR _CurKey = dim_product[product_key]
-			            VAR _CurRev = [@Rev]
-			            VAR _Class =
-			                IF(
-			                    _CurRev <= 0 || ISBLANK(_CurRev),
-			                    4,
-			                    VAR _CumRev =
-			                        SUMX(
-			                            FILTER(
-			                                _SellingProducts,
-			                                [@Rev] > _CurRev
-			                                    || ([@Rev] = _CurRev && dim_product[product_key] <= _CurKey)
-			                            ),
-			                            [@Rev]
-			                        )
-			                    VAR _CumPct = DIVIDE(_CumRev, _TotalRev)
-			                    RETURN
-			                        SWITCH(
-			                            TRUE(),
-			                            _CumPct <= 0.80 || _CumRev = _CurRev, 1,
-			                            _CumPct <= 0.95, 2,
-			                            3
-			                        )
-			                )
-			            RETURN
-			                IF(_Class = _SelectedClass, [@StockVal])
-			        )
+			    )
 			)
 
 			```
@@ -420,60 +384,19 @@ table _Measures
 			RETURN
 			IF(
 			    ISBLANK(_SelectedClass),
-			    COUNTROWS(
-			        FILTER(
-			            VALUES(dim_product[product_key]),
-			            [Stock Value On Hand] > 0
+			    COUNTROWS(FILTER(VALUES(dim_product[product_key]), [Stock Value On Hand] > 0)),
+			    CALCULATE(
+			        COUNTROWS(FILTER(VALUES(dim_product[product_key]), [Stock Value On Hand] > 0)),
+			        KEEPFILTERS(
+			            TREATAS(
+			                CALCULATETABLE(
+			                    VALUES(dim_product_abc[product_key]),
+			                    dim_product_abc[abc_sort] = _SelectedClass
+			                ),
+			                dim_product[product_key]
+			            )
 			        )
-			    ),
-			    VAR _SellingProducts =
-			        FILTER(
-			            ADDCOLUMNS(
-			                VALUES(dim_product[product_key]),
-			                "@Rev", [Net Revenue]
-			            ),
-			            [@Rev] > 0
-			        )
-			    VAR _TotalRev = SUMX(_SellingProducts, [@Rev])
-			    VAR _StockedProducts =
-			        FILTER(
-			            ADDCOLUMNS(
-			                VALUES(dim_product[product_key]),
-			                "@StockVal", [Stock Value On Hand],
-			                "@Rev", [Net Revenue]
-			            ),
-			            [@StockVal] > 0
-			        )
-			    RETURN
-			        SUMX(
-			            _StockedProducts,
-			            VAR _CurKey = dim_product[product_key]
-			            VAR _CurRev = [@Rev]
-			            VAR _Class =
-			                IF(
-			                    _CurRev <= 0 || ISBLANK(_CurRev),
-			                    4,
-			                    VAR _CumRev =
-			                        SUMX(
-			                            FILTER(
-			                                _SellingProducts,
-			                                [@Rev] > _CurRev
-			                                    || ([@Rev] = _CurRev && dim_product[product_key] <= _CurKey)
-			                            ),
-			                            [@Rev]
-			                        )
-			                    VAR _CumPct = DIVIDE(_CumRev, _TotalRev)
-			                    RETURN
-			                        SWITCH(
-			                            TRUE(),
-			                            _CumPct <= 0.80 || _CumRev = _CurRev, 1,
-			                            _CumPct <= 0.95, 2,
-			                            3
-			                        )
-			                )
-			            RETURN
-			                IF(_Class = _SelectedClass, 1)
-			        )
+			    )
 			)
 
 			```
@@ -495,70 +418,18 @@ table _Measures
 			IF(
 			    ISBLANK(_SelectedClass),
 			    DIVIDE([Slow-Moving Stock Value], [Stock Value On Hand]),
-			    VAR _RecentSellingProducts =
-			        CALCULATETABLE(
-			            VALUES(fact_sales[product_key]),
-			            DATESINPERIOD('dim_date'[date], MAX('dim_date'[date]), -90, DAY)
-			        )
-			    VAR _SellingProducts =
-			        FILTER(
-			            ADDCOLUMNS(
-			                VALUES(dim_product[product_key]),
-			                "@Rev", [Net Revenue]
-			            ),
-			            [@Rev] > 0
-			        )
-			    VAR _TotalRev = SUMX(_SellingProducts, [@Rev])
-			    VAR _ClassProducts =
-			        FILTER(
-			            ADDCOLUMNS(
-			                FILTER(
-			                    ADDCOLUMNS(
-			                        VALUES(dim_product[product_key]),
-			                        "@StockVal", [Stock Value On Hand],
-			                        "@Rev", [Net Revenue]
-			                    ),
-			                    [@StockVal] > 0
+			    CALCULATE(
+			        DIVIDE([Slow-Moving Stock Value], [Stock Value On Hand]),
+			        KEEPFILTERS(
+			            TREATAS(
+			                CALCULATETABLE(
+			                    VALUES(dim_product_abc[product_key]),
+			                    dim_product_abc[abc_sort] = _SelectedClass
 			                ),
-			                "@Class",
-			                    VAR _CurKey = dim_product[product_key]
-			                    VAR _CurRev = [@Rev]
-			                    RETURN
-			                        IF(
-			                            _CurRev <= 0 || ISBLANK(_CurRev),
-			                            4,
-			                            VAR _CumRev =
-			                                SUMX(
-			                                    FILTER(
-			                                        _SellingProducts,
-			                                        [@Rev] > _CurRev
-			                                            || ([@Rev] = _CurRev && dim_product[product_key] <= _CurKey)
-			                                    ),
-			                                    [@Rev]
-			                                )
-			                            VAR _CumPct = DIVIDE(_CumRev, _TotalRev)
-			                            RETURN
-			                                SWITCH(
-			                                    TRUE(),
-			                                    _CumPct <= 0.80 || _CumRev = _CurRev, 1,
-			                                    _CumPct <= 0.95, 2,
-			                                    3
-			                                )
-			                        )
-			            ),
-			            [@Class] = _SelectedClass
+			                dim_product[product_key]
+			            )
 			        )
-			    VAR _ClassStock = SUMX(_ClassProducts, [@StockVal])
-			    VAR _ClassSlow =
-			        SUMX(
-			            FILTER(
-			                _ClassProducts,
-			                NOT (dim_product[product_key] IN _RecentSellingProducts)
-			            ),
-			            [@StockVal]
-			        )
-			    RETURN
-			        DIVIDE(_ClassSlow, _ClassStock)
+			    )
 			)
 
 			```

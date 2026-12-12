@@ -1,0 +1,49 @@
+table dim_product_abc
+	isHidden
+	lineageTag: f7756f38-4b47-48bb-80b0-53eb5e1c3686
+
+	column product_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 540f89af-95c9-4c60-b091-62dc82631162
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc_sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 5a8a70e4-de33-493a-9727-a21c7da4972a
+		summarizeBy: none
+		sourceColumn: abc_sort
+
+		annotation SummarizationSetBy = Automatic
+
+	column abc_class
+		dataType: string
+		isHidden
+		sourceProviderType: nvarchar(65535)
+		lineageTag: 3f5a7314-c57a-41c1-9f12-3e3d49dfaee7
+		summarizeBy: none
+		sourceColumn: abc_class
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_product_abc = m
+		mode: import
+		source =
+				let
+				    Source = DatabricksMultiCloud.Catalogs("dbc-8b7757af-2651.cloud.databricks.com", "/sql/1.0/warehouses/6ed72b04811a9219", [Catalog = "", Database = ""]),
+				    erp_analytics_Database = Source{[Name="erp_analytics",Kind="Database"]}[Data],
+				    gold_Schema = erp_analytics_Database{[Name="gold",Kind="Schema"]}[Data],
+				    dim_product_abc_Table = gold_Schema{[Name="dim_product_abc",Kind="Table"]}[Data],
+				    Selected_Columns = Table.SelectColumns(dim_product_abc_Table, {"product_key", "abc_sort", "abc_class"})
+				in
+				    Selected_Columns
+
+	annotation PBI_ResultType = Table

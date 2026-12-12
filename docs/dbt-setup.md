@@ -70,6 +70,10 @@ to run one.
   `C:/Program Files/Git/sql/1.0/warehouses/...`) when handing the environment to a native
   Windows process. Fix: either run the command from PowerShell instead, or prefix it with
   `MSYS_NO_PATHCONV=1` in Git Bash.
+- **`error: No environment file found at: .env`.** Recent versions of uv apply `--directory dbt`
+  before resolving `--env-file`, so a relative `.env` is looked up as `dbt/.env`. Pass an
+  absolute path with forward slashes instead (backslashes can be stripped in PowerShell):
+  `uv run --env-file "$($PWD.Path -replace '\\','/')/.env" --directory dbt dbt build --profiles-dir . --target dev`.
 - **A plain `dbt build` right after adding a new model reports success but ran zero tests.**
   dbt's partial-parse cache (`dbt/target/partial_parse.msgpack`) can carry over a stale state
   from before the model existed. Force a fresh parse once with
