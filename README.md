@@ -4,7 +4,7 @@
 
 End-to-end analytics pipeline: ERPNext REST API → Airflow → Databricks medallion lakehouse → dbt → Power BI.
 
-> **Status:** Work in progress. Phases 0 to 9 are complete: requirements, architecture, environment setup, continuous integration, the ERPNext source system, two years of verified historical data, a business activity simulator that keeps the company trading daily, a Databricks lakehouse, the extraction/bronze layer, and Airflow orchestration. Phase 10 is fully done: dbt's Silver layer (6 staging models) and Gold layer (4 dimensions, 4 facts — the constellation schema). Phase 11, Power BI reporting, is done: a semantic model with 10 relationships, 87 DAX measures, and row-level security for two sales territories, feeding 5 report pages (Home, Overview, Sales, Inventory, Financial Report) with a GBP/USD currency toggle and a shared filter panel. Still to come: Phase 12, documentation and demo.
+> **Status:** Phases 0 to 11 are complete. The pipeline runs end to end: ERPNext holds two years of verified history plus a daily business simulator, Airflow extracts it into a Databricks bronze layer, dbt builds the silver layer (6 staging models) and a gold constellation schema (4 dimensions, 4 facts), and a Power BI report (5 pages, 87 DAX measures, row-level security for two sales territories) sits on top. Phase 12, final documentation and demo, is in progress.
 
 ## Overview
 
@@ -55,21 +55,45 @@ The star schema, with the grain of each table, is in [data model](docs/data-mode
 
 ## Dashboards
 
-Five Power BI pages built on the gold layer: **Home** (navigation), **Overview** (company-wide
-KPIs), **Sales**, **Inventory**, and **Financial Report**. KPI cards compare against last year
-or a target, and the report switches between GBP and USD.
+The Power BI report reads from the gold layer and has five pages. **Home** is the landing page
+with navigation. **Overview** gives the Managing Director company-wide KPIs. **Sales**,
+**Inventory**, and **Financial Report** each serve one manager. KPI cards show the change against
+last year, or against a target where there's no prior-year data.
 
 <img width="900" alt="Tour of the five dashboard pages" src="https://github.com/user-attachments/assets/4213c7b1-f49f-4b24-946c-f4e1b25581c1" />
 
-**Page interactions and currency toggle:** navigating between pages and switching the report
-between GBP (Maple's books) and USD (parent-company reporting), converted with daily FRED
-exchange rates.
+---
+
+<details>
+<summary><b>Page interactions and currency toggle</b> (10-second video)</summary>
+<br>
+
+Moving between pages from the navigation bar, then switching every figure between GBP, the
+currency Maple keeps its books in, and USD, the currency its US parent reports in. The
+conversion uses daily FRED exchange rates.
+
+<br>
 
 https://github.com/user-attachments/assets/f46e1148-2aea-4953-99cc-0bef442420bf
 
-**Filter panel:** year, segment, country, and category filters that carry across pages.
+</details>
+
+---
+
+<details>
+<summary><b>Filter panel</b> (18-second video)</summary>
+<br>
+
+One panel filters the whole report by year, customer segment, country, and product category.
+Selections carry across pages, and one button clears them all.
+
+<br>
 
 https://github.com/user-attachments/assets/229a5c10-d44c-4eb8-8fd4-75c389f10c6b
+
+</details>
+
+---
 
 The report is saved in Power BI's text-based project format (PBIP) under [`powerbi/`](powerbi/),
 so every visual and DAX measure is reviewable in git.
