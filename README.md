@@ -55,9 +55,9 @@ The star schema, with the grain of each table, is in [data model](docs/data-mode
 
 ## Dashboards
 
-The Power BI report reads from the gold layer and has five pages. **Home** is the landing page
-with navigation. **Overview** gives the Managing Director company-wide KPIs. **Sales**,
-**Inventory**, and **Financial Report** each serve one manager. KPI cards show the change against
+The Power BI report reads from the gold layer and has five pages. Home is the landing page
+with navigation. Overview gives the Managing Director company-wide KPIs. Sales,
+Inventory, and Financial Report each serve one manager. KPI cards show the change against
 last year, or against a target where there's no prior-year data.
 
 <img width="900" alt="Tour of the five dashboard pages" src="https://github.com/user-attachments/assets/4213c7b1-f49f-4b24-946c-f4e1b25581c1" />
@@ -65,7 +65,7 @@ last year, or against a target where there's no prior-year data.
 ---
 
 <details>
-<summary><b>Page interactions and currency toggle</b> (10-second video)</summary>
+<summary><b>Page Interactions and Currency Toggle</b> (10-Second Demo)</summary>
 <br>
 
 Moving between pages from the navigation bar, then switching every figure between GBP, the
@@ -81,7 +81,7 @@ https://github.com/user-attachments/assets/f46e1148-2aea-4953-99cc-0bef442420bf
 ---
 
 <details>
-<summary><b>Filter panel</b> (18-second video)</summary>
+<summary><b>Filter Panel</b> (18-Second Demo)</summary>
 <br>
 
 One panel filters the whole report by year, customer segment, country, and product category.
