@@ -62,6 +62,39 @@ last year, or against a target where there's no prior-year data.
 
 https://github.com/user-attachments/assets/4cade25b-9a4d-4824-9e0b-8fac862ede8b
 
+---
+
+<details>
+<summary><b>Page Interactions and Currency Toggle</b> (10-Second Demo)</summary>
+<br>
+
+Moving between pages from the navigation bar, then switching every figure between GBP, the
+currency Maple keeps its books in, and USD, the currency its US parent reports in. The
+conversion uses daily FRED exchange rates.
+
+<br>
+
+https://github.com/user-attachments/assets/f46e1148-2aea-4953-99cc-0bef442420bf
+
+</details>
+
+---
+
+<details>
+<summary><b>Filter Panel</b> (18-Second Demo)</summary>
+<br>
+
+One panel filters the whole report by year, customer segment, country, and product category.
+Selections carry across pages, and one button clears them all.
+
+<br>
+
+https://github.com/user-attachments/assets/229a5c10-d44c-4eb8-8fd4-75c389f10c6b
+
+</details>
+
+---
+
 The report is saved in Power BI's text-based project format (PBIP) under [`powerbi/`](powerbi/),
 so every visual and DAX measure is reviewable in git.
 
