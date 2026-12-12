@@ -14,6 +14,7 @@ erDiagram
     dim_product ||--o{ fact_stock_movements : "moved"
     dim_date ||--o{ fact_receivables : "due date"
     dim_customer ||--o{ fact_receivables : "owed by"
+    dim_product ||--|| dim_product_abc : "classified as"
 
     fact_sales {
         int date_key FK
@@ -80,6 +81,13 @@ erDiagram
         string category
         boolean is_stock_item
     }
+    dim_product_abc {
+        int product_key PK
+        decimal revenue_12m_gbp
+        decimal cumulative_share
+        int abc_sort
+        string abc_class
+    }
     dim_supplier {
         int supplier_key PK
         string supplier_id
@@ -98,6 +106,7 @@ erDiagram
 | `dim_date` | Calendar day | All time-based analysis |
 | `dim_customer` | Customer version (SCD Type 2) | Customer, country, and segment analysis |
 | `dim_product` | Product (SCD Type 1) | Product and category analysis |
+| `dim_product_abc` | Product (rebuilt in full each run) | ABC class on trailing-12-month net revenue (ADR 28) |
 | `dim_supplier` | Supplier | Supplier analysis |
 
 ## Key decisions
@@ -109,6 +118,11 @@ erDiagram
 - **Exchange rates:** amounts are converted to USD at the FRED rate on the posting date; on
   weekends and holidays, the most recent earlier rate is used.
 - **Product pairs** are derived from `fact_sales`, using `invoice_id` to find products sold together.
+- **ABC class** lives in its own table, `dim_product_abc`, one row per `dim_product` row.
+  It ranks products company-wide on net revenue over the 12 months before the latest sale:
+  A up to 80% cumulative share, B up to 95%, C after that, and No Sales for products with no
+  net revenue. It's a separate full-refresh table because `dim_product` is incremental and
+  would never re-classify existing products.
 
 ## Source-to-target mapping (key columns)
 

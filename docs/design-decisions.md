@@ -406,3 +406,31 @@ practice from a "smart" incremental merge at this size. The whole pipeline runs 
 **Alternative:** Incremental merge for these two models as well, rejected -- the complexity has
 no payoff below real scale, and would require solving the hard incremental-SCD2/incremental-
 snapshot-fact problem this design otherwise avoids by construction.
+
+## 28. ABC classification is computed in dbt (`dim_product_abc`), not in DAX
+
+**Decision:** Each product's ABC class is computed once per dbt run in
+`gold.dim_product_abc`, a full-refresh `table`. Products are ranked company-wide on
+trailing-12-month net revenue in GBP, returns included, counting back from the latest sale date.
+A product is Class A while the cumulative share is at most 80% (the top product is always A),
+B up to 95%, and C after that. Products with no net revenue in the window are No Sales. Power BI
+imports the table hidden and unrelated, and the four ABC measures use `TREATAS` to narrow
+`dim_product` to the products of the selected class.
+**Why:** The Inventory page's "Inventory Health by ABC Class" table spent 11,093 ms in DAX
+(Performance Analyzer), against 98–988 ms for every other visual on the page. Each measure ranked
+products by comparing every product's revenue with every other product's, which is O(n²). It
+did this separately in every cell, about 25 times per render, and called `[Stock Value On Hand]`
+per product on top. A window function in dbt sorts the products once. After the change, the
+visual's DAX query takes 108 ms (about 100 times faster), and the whole visual 574 ms instead of
+11,265 ms. It also brings the model back in line with ADR 2 (dbt does all
+transformation). The model is a full `table`, not a column on `dim_product`, because
+`dim_product` is incremental and would never re-classify a product whose sales moved (ADR 27).
+**Trade-off:** Classes no longer re-rank under report filters. Under the DAX version, a Year,
+Country or Segment selection changed which products counted as A. Now the class is fixed per
+run. Stock movements only relate to date and product, so Country and Segment never changed the
+stock numbers anyway. Year and Category still filter the stock values shown for each class.
+**Alternative:** Optimising the DAX (precomputing the ranking once in a variable and reusing
+it), rejected because it stays O(n²) per cell and keeps transformation logic in the report.
+A calculated column in Power BI, rejected for the same ADR 2 reason and because it would rank
+at refresh time with no tests. The dbt model has data tests and unit tests on the class
+boundaries.
