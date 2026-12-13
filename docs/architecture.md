@@ -25,7 +25,8 @@ tested, and changed independently.
    rates from FRED. **Loaders** append them to the bronze layer in Databricks.
 3. **dbt** transforms bronze into silver (cleaned) and silver into gold (star schema).
 4. **Power BI** imports the gold tables into a semantic model and dashboards.
-5. **Airflow** runs steps 1 to 3 daily, in order, with retries and alerts.
+5. **Airflow** runs the simulator, extraction, loading, and dbt daily, in order, with retries,
+   and logs a status summary at the end of every run.
 
 ## Layer rules
 
@@ -33,8 +34,8 @@ tested, and changed independently.
 |---|---|---|---|
 | **Definition** | Raw data, exactly as received from the sources | Cleaned and standardized data | Business-ready data |
 | **Objective** | Traceability, debugging, and reprocessing | Prepare reliable data for modeling | Serve reporting and analytics |
-| **Object type** | Delta tables | Delta tables (dbt models) | Delta tables (dbt models and snapshots) |
-| **Load method** | Incremental append, using `modified` watermarks | Incremental merge (insert new, update changed) | Rebuilt each run; snapshots track history |
+| **Object type** | Delta tables | Delta tables (dbt models) | Delta tables (dbt models) |
+| **Load method** | Incremental append, using `modified` watermarks | Incremental merge (insert new, update changed) | Incremental merge for most tables; `dim_customer`, `fact_receivables`, `dim_date`, and `dim_product_abc` are rebuilt each run (ADR 27, ADR 28) |
 | **Transformations** | None, apart from metadata columns (`_ingested_at`, `_source`, `_batch_id`) | Typing, deduplication, flattening line items, removing drafts and cancellations, standardizing codes, enriching (product categories) | Integration, currency conversion, business rules (segments, margins), aggregation |
 | **Data modeling** | None (same shape as the source) | One model per source entity | Star schema (facts and dimensions) |
 | **Tools** | Python extractors and loaders | dbt | dbt |
