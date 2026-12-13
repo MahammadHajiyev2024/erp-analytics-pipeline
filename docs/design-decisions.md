@@ -281,7 +281,7 @@ compatibility again.
 
 **Decision:** Unlike the fully-mocked Python test suite, CI executes real `dbt build` against
 the real, shared `bronze` schema, writing into a dedicated `ci` schema. CI authenticates as a
-genuinely separate Databricks user (`mhajiyev17@gmail.com`, invited specifically for this),
+genuinely separate Databricks workspace user (invited specifically for this),
 granted only `SELECT`/`USE SCHEMA` on `bronze` and full use of `ci` -- no grants on
 `silver`/`gold` at all. A leaked CI secret can read `bronze` and fully use `ci`, but cannot
 touch `silver`/`gold`.

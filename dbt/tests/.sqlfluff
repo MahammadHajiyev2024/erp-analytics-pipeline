@@ -1,0 +1,5 @@
+# Singular dbt tests return every failing row with `select *`, so the number of
+# result columns is deliberately open-ended. AM04 (unknown column count) is
+# turned off here only; models keep the full rule set from dbt/.sqlfluff.
+[sqlfluff]
+exclude_rules = AM04

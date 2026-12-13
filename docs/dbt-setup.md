@@ -1,9 +1,9 @@
 # dbt setup
 
-How to work with the project's dbt project (`dbt/`, Phase 10 silver/gold layers). This is the
-first vertical slice — one silver model, `stg_customer` — proving the connection, the local
-workflow, and CI before the remaining silver models and any gold model are added. See design
-decisions 22 and 23 in `design-decisions.md`.
+How to work with the project's dbt project (`dbt/`): 7 silver staging models and 9 gold models
+(4 dimensions, 4 facts, and the ABC classification table), each with data tests, plus unit tests
+on the trickier rules. The gold tables and their grain are in [data model](data-model.md). See
+design decisions 22 and 23 in `design-decisions.md`.
 
 ## 1. Why `dbt/` is its own, separate `uv` project
 
@@ -81,7 +81,7 @@ to run one.
 
 ## 6. CI
 
-CI authenticates as a second, narrowly-granted Databricks user (`mhajiyev17@gmail.com`), not
+CI authenticates as a second, narrowly-granted Databricks workspace user, not
 the integration user the production loaders use -- a leaked CI secret can read `bronze` and
 fully use `ci`, but has no access to `silver`/`gold` (ADR 23).
 

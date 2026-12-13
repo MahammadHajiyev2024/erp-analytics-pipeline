@@ -4,7 +4,7 @@
 
 End-to-end analytics pipeline: ERPNext REST API → Airflow → Databricks medallion lakehouse → dbt → Power BI.
 
-> **Status:** Phases 0 to 11 are complete. The pipeline runs end to end: ERPNext holds two years of verified history plus a daily business simulator, and Airflow extracts it into a Databricks bronze layer and runs dbt, which builds the silver layer (6 staging models) and a gold constellation schema (4 dimensions, 4 facts, plus a product ABC classification table). A Power BI report (5 pages, 87 DAX measures, row-level security for two sales territories) sits on top. Phase 12, final documentation and demo, is in progress.
+> **Status:** Phases 0 to 11 are complete. The pipeline runs end to end: ERPNext holds two years of verified history plus a daily business simulator, and Airflow extracts it into a Databricks bronze layer and runs dbt, which builds the silver layer (7 staging models) and a gold constellation schema (4 dimensions, 4 facts, plus a product ABC classification table). A Power BI report (5 pages, 87 DAX measures, row-level security for two sales territories) sits on top. Phase 12, final documentation and demo, is in progress.
 
 ## Overview
 
@@ -14,8 +14,8 @@ dataset. Its sales history runs through a self-hosted ERPNext instance as Maple'
 British pounds (GBP) and reported in US dollars (USD) to a US parent company using daily FRED
 exchange rates. A custom ELT pipeline pulls that data through ERPNext's REST API, loads it into
 a Databricks lakehouse, and transforms it through bronze, silver, and gold layers with dbt to
-feed Power BI dashboards. Everything runs in Docker and is orchestrated by Airflow, so the whole
-environment can be rebuilt with one command.
+feed Power BI dashboards. ERPNext and Airflow each run as their own Docker stack, and Airflow
+runs the whole pipeline once a day, from the simulated business activity to the dbt build.
 
 <sub><i>Maple Home &amp; Gift and its parent company are fictional, and all activity after the
 historical period is simulated. The sales history itself is real, anonymized data (UCI Online
@@ -46,6 +46,9 @@ Detailed questions, KPI definitions, assumptions, scope, and constraints are in
 The design follows **Separation of Concerns**: each layer and component has a single responsibility.
 
 ![Architecture of the ERP analytics pipeline](docs/architecture.drawio.svg)
+
+How data moves through each layer, and the rules each layer follows, are in
+[architecture](docs/architecture.md).
 
 The reasoning behind each choice is in [design decisions](docs/design-decisions.md).
 
@@ -108,8 +111,10 @@ loaders/      Write raw data to the Databricks bronze layer
 dags/         Airflow DAG that runs the daily pipeline, from extraction to dbt build
 dbt/          dbt project: silver and gold models and their tests
 powerbi/      Power BI semantic model and report (PBIP format)
+docker/       Docker setup for ERPNext and the Airflow image
+notebooks/    Exploration of the source dataset
 tests/        Unit tests for the Python code
-docs/         Architecture and design decisions
+docs/         Architecture, design decisions, and setup guides
 common/       Code shared by several parts, such as the ERPNext API client
 ```
 
@@ -141,8 +146,19 @@ ERPNext then runs at http://localhost:8080. Log in as `Administrator` with the
 docker compose -f docker/erpnext/compose.yaml --env-file .env stop
 ```
 First-time setup (company, fiscal year, and the pipeline's read-only user)
-is described in [ERPNext setup](docs/erpnext-setup.md). To open the report against your own
-Databricks workspace, see [Power BI setup](docs/powerbi-setup.md).
+is described in [ERPNext setup](docs/erpnext-setup.md).
+
+To set up the rest of the pipeline, follow these guides in order:
+
+1. [ERPNext setup](docs/erpnext-setup.md): the company, fiscal years, and the pipeline's users.
+2. [Bootstrap rules](docs/bootstrap-rules.md#loading): load the historical data into ERPNext.
+3. [Databricks setup](docs/databricks-setup.md): the catalog and the bronze, silver, and gold
+   schemas.
+4. [Extraction and bronze](docs/extraction-and-bronze.md): run the extractors and loaders by
+   hand once.
+5. [dbt setup](docs/dbt-setup.md): build the silver and gold layers.
+6. [Airflow setup](docs/airflow-setup.md): run the whole pipeline daily.
+7. [Power BI setup](docs/powerbi-setup.md): open the report against your own workspace.
 
 ## Notable Engineering Decisions
 
@@ -189,3 +205,8 @@ Full reasoning for every decision is in [`docs/design-decisions.md`](docs/design
 
 - Historical sales data: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) (CC BY 4.0)
 - Exchange rates (GBP to USD): [FRED](https://fred.stlouisfed.org/), Federal Reserve Bank of St. Louis
+
+## License
+
+The code is released under the [MIT License](LICENSE). The UCI Online Retail II data keeps its own
+CC BY 4.0 license.

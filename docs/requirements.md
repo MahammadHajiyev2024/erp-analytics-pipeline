@@ -56,9 +56,9 @@ stakeholders, using clearly defined KPIs reported in GBP and USD.
   non-product codes, missing customers), enforced by automated tests at each layer.
 - **Integration:** combine ERP transactions and exchange rates into a single star schema designed
   for analysis.
-- **History:** keep raw data unchanged in bronze, and track changes to key customer and product
-  attributes over time in gold.
-- **Automation:** run the full pipeline daily, with retries and failure alerts.
+- **History:** keep raw data unchanged in bronze, and track changes to key customer attributes
+  (territory and segment) over time in gold.
+- **Automation:** run the full pipeline daily, with retries and a status summary after each run.
 - **Security:** read-only API access, with no credentials stored in the repository.
 - **Documentation:** document the data model, KPI definitions, and design decisions for both
   business users and engineers.
