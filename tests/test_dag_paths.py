@@ -5,9 +5,9 @@ is deliberately never installed outside its own Docker image -- see docs/airflow
 module holds the real logic (the source list, path construction) precisely so it stays testable.
 """
 
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
-from dags.paths import PROJECT_ROOT, SOURCES, extract_kwargs
+from dags.paths import DBT_EXECUTABLE, PROJECT_ROOT, SOURCES, dbt_build_command, extract_kwargs
 from extractors.erpnext.customer import extract_customers
 from extractors.erpnext.item import extract_items
 from extractors.erpnext.purchase_invoice import run_purchase_invoice_extraction
@@ -69,3 +69,35 @@ def test_extract_kwargs_uses_a_distinct_output_dir_per_folder() -> None:
 
 def test_project_root_is_the_repository_root() -> None:
     assert Path(__file__).resolve().parent.parent == PROJECT_ROOT
+
+
+def _flag_value(command: list[str], flag: str) -> str:
+    return command[command.index(flag) + 1]
+
+
+def test_dbt_build_command_runs_build_with_the_isolated_dbt_executable() -> None:
+    """dbt must come from its own environment, not the Airflow one (ADR 22's version conflict)."""
+    command = dbt_build_command()
+    assert command[0] == str(DBT_EXECUTABLE)
+    assert command[1] == "build"
+
+
+def test_dbt_build_command_points_at_the_repo_dbt_project_and_profiles() -> None:
+    command = dbt_build_command()
+    dbt_dir = str(PROJECT_ROOT / "dbt")
+    assert _flag_value(command, "--project-dir") == dbt_dir
+    assert _flag_value(command, "--profiles-dir") == dbt_dir
+
+
+def test_dbt_build_command_targets_dev() -> None:
+    assert _flag_value(dbt_build_command(), "--target") == "dev"
+
+
+def test_dbt_build_command_writes_target_and_logs_outside_the_dbt_project() -> None:
+    """The dbt/ folder is mounted read-only, and must never collide with local manual runs."""
+    command = dbt_build_command()
+    for flag in ("--target-path", "--log-path"):
+        # Container (Linux) paths: PurePosixPath so the check means the same thing on Windows.
+        path = PurePosixPath(_flag_value(command, flag))
+        assert path.is_absolute(), flag
+        assert path.parts[1] == "tmp", flag

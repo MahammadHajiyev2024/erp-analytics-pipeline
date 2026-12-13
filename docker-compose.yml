@@ -36,6 +36,9 @@ x-airflow-common: &airflow-common
     # Inside a Linux container, "localhost" means the container itself, not
     # the host -- this reaches ERPNext's published port on the host instead.
     ERPNEXT_URL: http://host.docker.internal:${ERPNEXT_PORT:-8080}
+    # dbt/ is mounted read-only: with tracking off, dbt never needs to write its
+    # .user.yml there (its target/ and logs/ go to /tmp, see dags/paths.py).
+    DBT_SEND_ANONYMOUS_USAGE_STATS: "false"
   volumes:
     - ./dags:/opt/airflow/project/dags
     - ./extractors:/opt/airflow/project/extractors
@@ -43,6 +46,7 @@ x-airflow-common: &airflow-common
     - ./common:/opt/airflow/project/common
     - ./simulator:/opt/airflow/project/simulator
     - ./bootstrap:/opt/airflow/project/bootstrap
+    - ./dbt:/opt/airflow/project/dbt:ro
     - ./data:/opt/airflow/project/data
     - ./airflow/logs:/opt/airflow/logs
   depends_on: &airflow-common-depends-on
