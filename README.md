@@ -4,7 +4,7 @@
 
 End-to-end analytics pipeline: ERPNext REST API → Airflow → Databricks medallion lakehouse → dbt → Power BI.
 
-> **Status:** Phases 0 to 11 are complete. The pipeline runs end to end: ERPNext holds two years of verified history plus a daily business simulator, Airflow extracts it into a Databricks bronze layer, dbt builds the silver layer (6 staging models) and a gold constellation schema (4 dimensions, 4 facts), and a Power BI report (5 pages, 87 DAX measures, row-level security for two sales territories) sits on top. Phase 12, final documentation and demo, is in progress.
+> **Status:** Phases 0 to 11 are complete. The pipeline runs end to end: ERPNext holds two years of verified history plus a daily business simulator, and Airflow extracts it into a Databricks bronze layer and runs dbt, which builds the silver layer (6 staging models) and a gold constellation schema (4 dimensions, 4 facts, plus a product ABC classification table). A Power BI report (5 pages, 87 DAX measures, row-level security for two sales territories) sits on top. Phase 12, final documentation and demo, is in progress.
 
 ## Overview
 
@@ -105,7 +105,7 @@ bootstrap/    One-time load of historical data into ERPNext
 simulator/    Generates daily business activity in ERPNext
 extractors/   Pull data from the ERPNext and FRED APIs
 loaders/      Write raw data to the Databricks bronze layer
-dags/         Airflow DAGs that run the daily pipeline
+dags/         Airflow DAG that runs the daily pipeline, from extraction to dbt build
 dbt/          dbt project: silver and gold models and their tests
 powerbi/      Power BI semantic model and report (PBIP format)
 tests/        Unit tests for the Python code
@@ -115,8 +115,11 @@ common/       Code shared by several parts, such as the ERPNext API client
 
 ## Getting Started
 
-Requirements: [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/), and, from Phase 4
-onward, [Docker Desktop](https://www.docker.com/products/docker-desktop/).
+Requirements: [Git](https://git-scm.com/), [uv](https://docs.astral.sh/uv/),
+[Docker Desktop](https://www.docker.com/products/docker-desktop/), a
+[Databricks](https://www.databricks.com/learn/free-edition) workspace, and
+[Power BI Desktop](https://www.microsoft.com/power-platform/products/power-bi/desktop) (Windows)
+to open the report.
 
 ```bash
 git clone https://github.com/MahammadHajiyev2024/erp-analytics-pipeline.git
@@ -145,6 +148,10 @@ is described in [ERPNext setup](docs/erpnext-setup.md).
 Full reasoning for every decision is in [`docs/design-decisions.md`](docs/design-decisions.md)
 (ADRs). A few worth a closer look:
 
+- **ADR 28 — Moved a slow Power BI calculation into dbt and measured the result.** A table's ABC
+  product ranking compared every product against every other product, in every cell, taking
+  11.1 s per render. Ranking once in a tested dbt model cut it to 0.1 s, about 100× faster, with
+  the filtering trade-off written down.
 - **ADR 23 — CI runs as a second, deliberately under-privileged Databricks user, not the
   pipeline's own account.** Least privilege in practice: a leaked CI secret can touch a
   throwaway schema, not real data. Getting there took two false starts (a new "scoped token"
