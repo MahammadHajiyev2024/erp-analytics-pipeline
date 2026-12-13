@@ -141,7 +141,8 @@ ERPNext then runs at http://localhost:8080. Log in as `Administrator` with the
 docker compose -f docker/erpnext/compose.yaml --env-file .env stop
 ```
 First-time setup (company, fiscal year, and the pipeline's read-only user)
-is described in [ERPNext setup](docs/erpnext-setup.md).
+is described in [ERPNext setup](docs/erpnext-setup.md). To open the report against your own
+Databricks workspace, see [Power BI setup](docs/powerbi-setup.md).
 
 ## Notable Engineering Decisions
 
