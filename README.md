@@ -163,28 +163,29 @@ To set up the rest of the pipeline, follow these guides in order:
 
 ## Notable Engineering Decisions
 
-Full reasoning for every decision is in [`docs/design-decisions.md`](docs/design-decisions.md)
-(ADRs). A few worth a closer look:
+The full reasoning for every decision is in [`docs/design-decisions.md`](docs/design-decisions.md).
+These five are the best place to start.
 
-- **ADR 28 — Moved a slow Power BI calculation into dbt and measured the result.** A table's ABC
-  product ranking compared every product against every other product, in every cell, taking
-  11.1 s per render. Ranking once in a tested dbt model cut it to 0.1 s, about 100× faster, with
-  the filtering trade-off written down.
-- **ADR 23 — CI runs as a second, deliberately under-privileged Databricks user, not the
-  pipeline's own account.** Least privilege in practice: a leaked CI secret can touch a
-  throwaway schema, not real data. Getting there took two false starts (a new "scoped token"
-  feature that a required connector backend silently couldn't read) before finding the actual
-  cause — documented including the dead ends, not just the fix.
-- **ADR 17 — Keyset pagination with a watermark overlap for incremental extraction.** Measured,
-  not assumed: offset pagination silently skips rows when a background job rewrites old records
-  mid-page; paging by `modified` instead of the indexed `name` column measured ~11s vs. ~0.1s per
-  page on 1.5M rows.
-- **ADR 18 — Investigated a data-correctness red flag and ruled it out with evidence.** ERPNext
-  was silently rewriting old stock records in the background. Rather than assume it was harmless
-  or over-correct, compared all 69,965 affected rows and confirmed the field revenue math
-  depends on never changed, then added a dbt test so a real future divergence gets caught.
-- **ADR 22 — Found a real dependency conflict via a failed `uv lock`, not a guess**, and
-  restructured the project (dbt in its own `uv` project) rather than force an unsafe downgrade.
+- **ADR 28. Moved a slow Power BI ranking into dbt and measured the result.** The ABC table's
+  DAX ranked every product against every other product, separately in every cell, and spent
+  11.1 s per render. Ranking once in a tested dbt model cut the DAX query to 0.1 s, about 100×
+  faster. The ADR also records the trade-off, since classes no longer re-rank under report filters.
+- **ADR 23. CI runs as a separate, narrowly scoped Databricks user.** A leaked CI secret could
+  read raw bronze data and write to a throwaway `ci` schema, but it can't touch silver or gold.
+  Getting a working token for that user took two false starts before the real cause turned up,
+  a token setting that quietly converted it to a format the SQL connector couldn't use. The ADR
+  keeps the dead ends alongside the fix.
+- **ADR 17. Keyset pagination with a watermark overlap for incremental extraction.** Offset
+  pagination can skip rows when a background job rewrites records between pages, and ERPNext
+  does that every hour. Paging by the indexed `name` column took about 0.1 s per page on 1.5M
+  rows, compared with about 11 s when paging by `modified`.
+- **ADR 18. Investigated a data-correctness red flag and ruled it out with evidence.** ERPNext
+  rewrites old stock records in the background, which could have thrown off cost of sales. A
+  comparison of all 69,965 rewritten rows showed the fields cost of sales depends on never
+  changed. A dbt test now catches it if that ever stops being true.
+- **ADR 22. Resolved a dependency conflict without forcing a downgrade.** A failed `uv lock`
+  showed that dbt-databricks pins older Databricks libraries than the loaders need. Moving dbt
+  into its own `uv` project let both sides keep the versions they require.
 
 ## Roadmap
 
