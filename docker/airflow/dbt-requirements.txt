@@ -1,0 +1,8 @@
+# Installed into a separate virtual environment (/opt/airflow/dbt-venv) inside
+# docker/airflow/Dockerfile, never into Airflow's own environment:
+# dbt-databricks pins databricks-sdk<0.118.0 and databricks-sql-connector<4.4.1,
+# which conflict with the newer versions the loaders need (see ADR 22 and
+# requirements.txt). Versions match dbt/uv.lock, so the DAG runs the same dbt
+# as manual `uv run --directory dbt dbt build` runs.
+dbt-core==1.12.6
+dbt-databricks==1.13.0

@@ -26,3 +26,12 @@ FROM apache/airflow:3.3.1-python3.12
 
 COPY docker/airflow/requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt
+
+# dbt gets its own virtual environment, separate from Airflow's: dbt-databricks
+# pins older Databricks libraries than the loaders above need (ADR 22), so the
+# two can't share one environment. The DAG's dbt_build task calls
+# /opt/airflow/dbt-venv/bin/dbt directly (dags/paths.py). PIP_USER=false because
+# a --user install is not allowed inside a virtual environment.
+COPY docker/airflow/dbt-requirements.txt /tmp/dbt-requirements.txt
+RUN python -m venv /opt/airflow/dbt-venv \
+    && PIP_USER=false /opt/airflow/dbt-venv/bin/pip install --no-cache-dir -r /tmp/dbt-requirements.txt

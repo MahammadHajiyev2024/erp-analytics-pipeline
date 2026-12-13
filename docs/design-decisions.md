@@ -199,8 +199,8 @@ layer (`databricks-sdk`, `databricks-sql-connector`, `python-dotenv`, `requests`
 `pyarrow`) for the handful of packages the DAG's task callables need to import and call the
 existing extractors/loaders/simulator/bootstrap modules. No `apache-airflow-providers-databricks`
 either -- `loaders.upload_to_volume`/`loaders.load_*_to_bronze` already open their own Databricks
-connections from env vars, so a plain `@task` needs nothing Databricks-aware from Airflow. No
-`astronomer-cosmos` yet -- there's nothing to wrap until `dbt/` exists.
+connections from env vars, so a plain `@task` needs nothing Databricks-aware from Airflow. dbt
+is installed in the same image, but in a separate virtual environment (ADR 22, ADR 29).
 **Why:** Resolving `apache-airflow` into the main project's own `uv.lock` risks forcing a version
 conflict with the main project's pins to satisfy a dependency of a service, not of pipeline code.
 Adding the Databricks provider would work against `CLAUDE.md`'s "DAGs only call them; no business
@@ -268,9 +268,10 @@ incompatible with this project's existing `databricks-sdk>=0.157.0`/
 dbt into its own `uv` project avoided it without downgrading the loaders' Databricks library
 versions. `sqlfluff`/`sqlfluff-templater-dbt` are duplicated into `dbt/pyproject.toml` too,
 since sqlfluff's dbt templater must import dbt-core itself and so has to run from the same
-environment. When Cosmos is added in a later PR, `dbt-core`/`dbt-databricks` additionally get
-duplicated into `docker/airflow/Dockerfile`'s existing pip layer, the same way `pandas`/
-`pyarrow`/`databricks-sql-connector` already are.
+environment. The same conflict applies inside the Airflow image, whose pip layer already has
+the loaders' newer `databricks-sdk`/`databricks-sql-connector`, so the image installs
+`dbt-core`/`dbt-databricks` into their own virtual environment (`/opt/airflow/dbt-venv`), pinned
+to the versions in `dbt/uv.lock` (ADR 29).
 **Alternative:** Downgrade the root project's `databricks-sdk`/`databricks-sql-connector` pins
 to whatever `dbt-databricks` tolerates, rejected -- loses newer SDK/connector behavior the
 loaders use, and every future bump of those libraries would risk re-breaking `dbt-databricks`
@@ -434,3 +435,24 @@ it), rejected because it stays O(n²) per cell and keeps transformation logic in
 A calculated column in Power BI, rejected for the same ADR 2 reason and because it would rank
 at refresh time with no tests. The dbt model has data tests and unit tests on the class
 boundaries.
+
+## 29. Airflow runs dbt as one `dbt build` task
+
+**Decision:** The daily DAG's `dbt_build` task runs a single `dbt build --target dev` over the
+whole project, after all bronze loads succeed. dbt runs from its own virtual environment inside
+the Airflow image (`/opt/airflow/dbt-venv`, versions pinned to `dbt/uv.lock`). `dbt/` is
+mounted into the containers read-only, and dbt writes its `target/` and `logs/` to `/tmp/dbt/`.
+**Why:** One command keeps the DAG as thin as its other tasks: like the simulator task, it
+calls existing tooling and fails if that tooling fails, with no transformation logic in the DAG
+file. `dbt build` already orders the 16 models by their dependencies and runs each model's
+tests right after it, skipping anything downstream of a failure, so Airflow doesn't need to
+know about individual models. The whole build takes a minute or two, so a retry rerunning all
+of it costs little, and one dbt process is the lightest option on a 16 GB laptop that also runs
+ERPNext. The separate environment is needed because `dbt-databricks` pins older Databricks
+libraries than the loaders (ADR 22). The read-only mount and `/tmp` paths keep the container's
+runs from touching the `dbt/target` folder used by manual runs on the host.
+**Trade-off:** Airflow shows one `dbt_build` task, not one per model. To see which model or test
+failed, open that task's log, where dbt prints it.
+**Alternative:** One Airflow task per dbt model, rejected for this project's size: it adds a
+dependency and per-task process startup and memory for little benefit with 16 models and a
+short build. It can be added later without changing the extract and load tasks.

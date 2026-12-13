@@ -8,7 +8,7 @@ list and path logic stay unit-testable like the rest of the codebase.
 from __future__ import annotations
 
 from collections.abc import Callable
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from extractors.erpnext.customer import extract_customers
 from extractors.erpnext.item import extract_items
@@ -29,6 +29,14 @@ from loaders import (
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 VOLUME = "/Volumes/erp_analytics/bronze/landing"
+
+# dbt lives in its own virtual environment inside the Airflow image (docker/airflow/Dockerfile):
+# dbt-databricks pins older Databricks libraries than the loaders use (ADR 22).
+DBT_EXECUTABLE = PurePosixPath("/opt/airflow/dbt-venv/bin/dbt")
+# dbt/ is mounted read-only into the containers, so dbt writes its artifacts and logs here
+# instead -- never into the host's dbt/target or dbt/logs used by manual runs.
+DBT_TARGET_PATH = PurePosixPath("/tmp/dbt/target")
+DBT_LOG_PATH = PurePosixPath("/tmp/dbt/logs")
 
 ExtractFn = Callable[..., Path | None]
 LoadFn = Callable[[str], int]
@@ -52,3 +60,22 @@ def extract_kwargs(folder: str) -> dict[str, Path]:
         "output_dir": PROJECT_ROOT / "data" / "landing" / folder,
         "watermark_path": PROJECT_ROOT / "data" / "watermarks.json",
     }
+
+
+def dbt_build_command() -> list[str]:
+    """The `dbt build` command line the DAG runs: every silver and gold model, then its tests."""
+    dbt_dir = str(PROJECT_ROOT / "dbt")
+    return [
+        str(DBT_EXECUTABLE),
+        "build",
+        "--project-dir",
+        dbt_dir,
+        "--profiles-dir",
+        dbt_dir,
+        "--target",
+        "dev",
+        "--target-path",
+        str(DBT_TARGET_PATH),
+        "--log-path",
+        str(DBT_LOG_PATH),
+    ]
