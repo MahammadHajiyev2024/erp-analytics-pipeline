@@ -4,7 +4,7 @@
 
 End-to-end analytics pipeline: ERPNext REST API → Airflow → Databricks medallion lakehouse → dbt → Power BI.
 
-> **Status:** Phases 0 to 11 are complete. The pipeline runs end to end: ERPNext holds two years of verified history plus a daily business simulator, and Airflow extracts it into a Databricks bronze layer and runs dbt, which builds the silver layer (7 staging models) and a gold constellation schema (4 dimensions, 4 facts, plus a product ABC classification table). A Power BI report (5 pages, 87 DAX measures, row-level security for two sales territories) sits on top. Phase 12, final documentation and demo, is in progress.
+> **Status:** All phases (0 to 12) are complete. The pipeline runs end to end: ERPNext holds two years of verified history plus a daily business simulator, and Airflow extracts it into a Databricks bronze layer and runs dbt, which builds the silver layer (7 staging models) and a gold constellation schema (4 dimensions, 4 facts, plus a product ABC classification table). A Power BI report (5 pages, 87 DAX measures, row-level security for two sales territories) sits on top.
 
 ## Overview
 
@@ -98,8 +98,9 @@ https://github.com/user-attachments/assets/229a5c10-d44c-4eb8-8fd4-75c389f10c6b
 
 ---
 
-The report is saved in Power BI's text-based project format (PBIP) under [`powerbi/`](powerbi/),
-so every visual and DAX measure is reviewable in git.
+The report is published to the Power BI Service with a daily scheduled refresh after the
+pipeline runs. It's saved in Power BI's text-based project format (PBIP) under
+[`powerbi/`](powerbi/), so every visual and DAX measure is reviewable in git.
 
 ## Project Structure
 
@@ -199,7 +200,7 @@ Full reasoning for every decision is in [`docs/design-decisions.md`](docs/design
 - [x] Phase 9: Airflow orchestration
 - [x] Phase 10: dbt silver and gold layers
 - [x] Phase 11: Power BI reporting
-- [ ] Phase 12: Documentation and demo
+- [x] Phase 12: Documentation and demo
 
 ## Data Sources
 
