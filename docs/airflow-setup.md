@@ -55,23 +55,43 @@ you're ready for it to run on its daily schedule, or trigger a single manual run
 ```
 simulate_erpnext_activity
         |
-   (fan out to 6 independent source pairs, run in parallel)
+   (fan out to 7 independent source pairs, run in parallel)
         |
-  customer        item         sales_invoice   purchase_invoice  stock_ledger_entry  fred_fx
-  extract->load  extract->load  extract->load    extract->load      extract->load   extract->load
-        \_____________\_____________|_______________|__________________/______________/
-                                     |
-                           dbt_build_stub   (default trigger_rule: all_success)
-                                     |
+  customer   item   supplier   sales_invoice   purchase_invoice   stock_ledger_entry   fred_exchange_rates
+  (each: extract_<source> -> load_<source>)
+        \______\_______\__________|_______________|__________________/____________________/
+                                  |
+                              dbt_build   (default trigger_rule: all_success)
+                                  |
                        notify_pipeline_status  (trigger_rule: all_done)
 ```
 
 `simulate_erpnext_activity` runs `python -m simulator.run` against the real ERPNext (no
-`--test`). The 6 source pairs then run in parallel, each independent (different doctype,
-different bronze table, its own key in `watermarks.json`). `dbt_build_stub` only runs once
-all six loads succeed -- a build against a bronze layer missing one source's data would be
+`--test`). The 7 source pairs then run in parallel, each independent (different doctype,
+different bronze table, its own key in `watermarks.json`). `dbt_build` only runs once
+all seven loads succeed -- a build against a bronze layer missing one source's data would be
 actively wrong, not just incomplete. `notify_pipeline_status` uses `trigger_rule="all_done"`
 so it still logs a one-line summary even if something upstream failed.
+
+### The `dbt_build` task
+
+`dbt_build` runs `dbt build --target dev` on the whole dbt project: every silver and gold
+model in dependency order, each followed by its tests, so a failed test stops the models
+downstream of it. The exact command is `dbt_build_command()` in `dags/paths.py`. See
+[ADR 29](design-decisions.md#29-airflow-runs-dbt-as-one-dbt-build-task).
+
+- **Separate environment.** dbt is installed in its own virtual environment inside the image,
+  `/opt/airflow/dbt-venv` (`docker/airflow/dbt-requirements.txt`, versions matching
+  `dbt/uv.lock`). It can't share Airflow's environment: `dbt-databricks` pins older Databricks
+  libraries than the loaders need ([ADR 22](design-decisions.md#22-dbt-installed-in-its-own-independent-uv-project-dbt-not-the-root-pyprojecttomluvlock)).
+- **Read-only project.** `dbt/` is mounted read-only. dbt writes its `target/` and `logs/` to
+  `/tmp/dbt/` inside the container, so the container never touches the `dbt/target` folder your
+  own manual `dbt build` runs use. `DBT_SEND_ANONYMOUS_USAGE_STATS=false` stops dbt from
+  writing its `.user.yml` file into the project.
+- **Credentials.** `profiles.yml` reads `DATABRICKS_HOST`, `DATABRICKS_HTTP_PATH`,
+  `DATABRICKS_TOKEN`, and `DATABRICKS_CATALOG`, which the containers already get from `.env`.
+- **Output.** dbt's console output appears in the task's log in the Airflow UI. A failed model
+  or test makes the task fail; its log names which one.
 
 ## 5. Verify
 
@@ -81,10 +101,19 @@ docker compose exec airflow-scheduler airflow dags test erp_pipeline 2026-01-01
 ```
 
 The first command should print nothing (no import errors). **The second actually runs the
-DAG against the real ERPNext and real Databricks bronze** -- it simulates a day of
-activity, extracts, and loads, not a no-op. Confirm the six source pairs ran in parallel in
-the Grid view, `dbt_build_stub` logged its placeholder message, and `notify_pipeline_status`
-logged a summary line.
+DAG against the real ERPNext and real Databricks** -- it simulates a day of activity,
+extracts, loads bronze, and rebuilds silver and gold, not a no-op. Confirm the seven source
+pairs ran in parallel in the Grid view, `dbt_build` ends with dbt's `Completed successfully`
+line in its log, and `notify_pipeline_status` logged a summary line.
+
+To check only the dbt step (needs Databricks, but not ERPNext, so the ERPNext stack can stay
+stopped):
+
+```bash
+docker compose exec airflow-scheduler airflow tasks test erp_pipeline dbt_build 2026-01-01
+```
+
+This still writes to the real silver and gold schemas, the same as a manual `dbt build`.
 
 ## Why this is two Docker stacks, not one
 
@@ -148,7 +177,10 @@ otherwise-fine install. If this error reappears after bumping a floor in
 constraints snapshot) now conflict -- rebuild with `docker compose build --no-cache
 airflow-init` to see the real error.
 
-## What's next
+**`dbt_build` fails with `No such file or directory: '/opt/airflow/dbt-venv/bin/dbt'`.** The
+image was built before dbt was added to it. Rebuild it:
+`docker compose --env-file .env build`, then `docker compose --env-file .env up -d`.
 
-The `dbt_build_stub` task is a deliberate placeholder, logged as such -- it gets replaced
-once the dbt silver/gold phase exists.
+**`dbt_build` fails with `Env var required but not provided`.** One of the `DATABRICKS_*`
+variables `profiles.yml` reads is missing from `.env`. Compare it with `.env.example`, then
+recreate the containers (`docker compose --env-file .env up -d`) so they pick up the change.
