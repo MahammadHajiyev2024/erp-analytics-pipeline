@@ -208,6 +208,11 @@ These five are the best place to start.
 - Historical sales data: [UCI Online Retail II](https://archive.ics.uci.edu/dataset/502/online+retail+ii) (CC BY 4.0)
 - Exchange rates (GBP to USD): [FRED](https://fred.stlouisfed.org/), Federal Reserve Bank of St. Louis
 
+## Credits
+
+Dashboard background: [Image by rawpixel.com on Magnific](https://www.magnific.com/free-photo/light-blue-3d-abstract-wave-pattern_11309895.htm).
+This image is not covered by this repository's MIT License.
+
 ## License
 
 The code is released under the [MIT License](LICENSE). The UCI Online Retail II data keeps its own
