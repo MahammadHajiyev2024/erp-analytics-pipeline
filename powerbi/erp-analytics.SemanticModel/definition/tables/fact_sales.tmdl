@@ -31,7 +31,10 @@ table fact_sales
 		formatString: #,0.0%;-#,0.0%;#,0.0%
 		lineageTag: 483af8ec-2925-4487-a638-14ced3b8c732
 
-	measure 'Average Order Value' = DIVIDE([Net Revenue], DISTINCTCOUNT(fact_sales[invoice_id]))
+	measure 'Average Order Value' = ```
+
+			        DIVIDE([Net Revenue], [Total Orders])
+			```
 		lineageTag: 81c5c1e3-7fee-434f-8f45-5d26b9af381e
 
 		formatStringDefinition =
@@ -48,11 +51,16 @@ table fact_sales
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 4792f1e8-d290-4a2d-8bb2-ad61bf5e2e2d
 
-	measure 'Repeat Purchase Rate' =
-			VAR _activeCustomers = CALCULATETABLE(VALUES(dim_customer[customer_key]), fact_sales)
-			VAR _repeatCustomers =
-					FILTER(_activeCustomers, CALCULATE(DISTINCTCOUNT(fact_sales[invoice_id])) > 1)
-			RETURN DIVIDE(COUNTROWS(_repeatCustomers), COUNTROWS(_activeCustomers))
+	measure 'Repeat Purchase Rate' = ```
+
+			        VAR _perCustomer =
+			            ADDCOLUMNS(SUMMARIZE(fact_sales, dim_customer[customer_id]), "@orders", [Total Orders])
+			        RETURN
+			            DIVIDE(
+			                COUNTROWS(FILTER(_perCustomer, [@orders] > 1)),
+			                COUNTROWS(FILTER(_perCustomer, [@orders] > 0))
+			            )
+			```
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 461a65df-2667-4314-b4a4-a14209987bdd
 
@@ -105,7 +113,10 @@ table fact_sales
 		formatString: #,0.0
 		lineageTag: 429accaa-2c96-4ed2-8d46-ab827497e239
 
-	measure 'Total Active Customers' = DISTINCTCOUNT(fact_sales[customer_key])
+	measure 'Total Active Customers' = ```
+
+			        COUNTROWS(SUMMARIZE(fact_sales, dim_customer[customer_id]))
+			```
 		formatString: #,0.0
 		lineageTag: 4f455bfa-d364-486e-aff1-90b3f5713e99
 
