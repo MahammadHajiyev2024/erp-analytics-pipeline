@@ -3,9 +3,9 @@
         materialized='incremental',
         unique_key='entry_id',
         incremental_strategy='merge',
-        post_hook="delete from {{ this }} where not exists (
+        post_hook="delete from {{ this }} as f where not exists (
             select 1 from {{ ref('stg_stock_ledger_entry') }} as s
-            where s.entry_id = entry_id
+            where s.entry_id = f.entry_id
         )"
     )
 }}
