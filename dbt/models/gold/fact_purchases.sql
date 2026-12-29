@@ -3,9 +3,9 @@
         materialized='incremental',
         unique_key=['invoice_id', 'line_idx'],
         incremental_strategy='merge',
-        post_hook="delete from {{ this }} where not exists (
+        post_hook="delete from {{ this }} as f where not exists (
             select 1 from {{ ref('stg_purchase_invoice') }} as s
-            where s.purchase_invoice_id = invoice_id and s.line_idx = line_idx
+            where s.purchase_invoice_id = f.invoice_id and s.line_idx = f.line_idx
         )"
     )
 }}
