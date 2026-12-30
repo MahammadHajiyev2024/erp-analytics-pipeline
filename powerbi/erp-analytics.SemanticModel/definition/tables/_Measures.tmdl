@@ -438,100 +438,97 @@ table _Measures
 
 	measure 'Loyalty Customers' = ```
 
-			VAR _SelectedTier = SELECTEDVALUE('Customer Loyalty Tiers'[SortOrder])
-			VAR _TierCustomers =
-			    FILTER(
-			        VALUES(dim_customer[customer_key]),
-			        VAR _Key = dim_customer[customer_key]
-			        VAR _Ord =
-			            CALCULATE(
-			                DISTINCTCOUNT(fact_sales[invoice_id]),
-			                fact_sales[quantity] > 0
-			            )
-			        VAR _Tier =
-			            SWITCH(
-			                TRUE(),
-			                _Ord = 1, 1,
-			                _Ord <= 4, 2,
-			                _Ord <= 10, 3,
-			                4
+			        VAR _SelectedTier = SELECTEDVALUE('Customer Loyalty Tiers'[SortOrder])
+			        VAR _TierCustomers =
+			            FILTER(
+			                VALUES(dim_customer[customer_id]),
+			                VAR _Key = dim_customer[customer_id]
+			                VAR _Ord =
+			                    CALCULATE(
+			                        DISTINCTCOUNT(fact_sales[invoice_id]),
+			                        fact_sales[quantity] > 0
+			                    )
+			                VAR _Tier =
+			                    SWITCH(
+			                        TRUE(),
+			                        _Ord = 1, 1,
+			                        _Ord <= 4, 2,
+			                        _Ord <= 10, 3,
+			                        4
+			                    )
+			                RETURN
+			                    NOT ISBLANK(_Key)
+			                        && _Ord > 0
+			                        && (ISBLANK(_SelectedTier) || _Tier = _SelectedTier)
 			            )
 			        RETURN
-			            NOT ISBLANK(_Key)
-			                && _Ord > 0
-			                && (ISBLANK(_SelectedTier) || _Tier = _SelectedTier)
-			    )
-			RETURN
-			    COUNTROWS(_TierCustomers)
-
+			            COUNTROWS(_TierCustomers)
 			```
 		formatString: #,0
 		lineageTag: 5dfb3e87-fef4-4184-aae6-f6f85d66fea2
 
 	measure 'Loyalty Orders' = ```
 
-			VAR _SelectedTier = SELECTEDVALUE('Customer Loyalty Tiers'[SortOrder])
-			VAR _TierCustomers =
-			    FILTER(
-			        VALUES(dim_customer[customer_key]),
-			        VAR _Key = dim_customer[customer_key]
-			        VAR _Ord =
-			            CALCULATE(
-			                DISTINCTCOUNT(fact_sales[invoice_id]),
-			                fact_sales[quantity] > 0
-			            )
-			        VAR _Tier =
-			            SWITCH(
-			                TRUE(),
-			                _Ord = 1, 1,
-			                _Ord <= 4, 2,
-			                _Ord <= 10, 3,
-			                4
+			        VAR _SelectedTier = SELECTEDVALUE('Customer Loyalty Tiers'[SortOrder])
+			        VAR _TierCustomers =
+			            FILTER(
+			                VALUES(dim_customer[customer_id]),
+			                VAR _Key = dim_customer[customer_id]
+			                VAR _Ord =
+			                    CALCULATE(
+			                        DISTINCTCOUNT(fact_sales[invoice_id]),
+			                        fact_sales[quantity] > 0
+			                    )
+			                VAR _Tier =
+			                    SWITCH(
+			                        TRUE(),
+			                        _Ord = 1, 1,
+			                        _Ord <= 4, 2,
+			                        _Ord <= 10, 3,
+			                        4
+			                    )
+			                RETURN
+			                    NOT ISBLANK(_Key)
+			                        && _Ord > 0
+			                        && (ISBLANK(_SelectedTier) || _Tier = _SelectedTier)
 			            )
 			        RETURN
-			            NOT ISBLANK(_Key)
-			                && _Ord > 0
-			                && (ISBLANK(_SelectedTier) || _Tier = _SelectedTier)
-			    )
-			RETURN
-			    CALCULATE(
-			        DISTINCTCOUNT(fact_sales[invoice_id]),
-			        fact_sales[quantity] > 0,
-			        _TierCustomers
-			    )
-
+			            CALCULATE(
+			                DISTINCTCOUNT(fact_sales[invoice_id]),
+			                fact_sales[quantity] > 0,
+			                _TierCustomers
+			            )
 			```
 		formatString: #,0
 		lineageTag: ee3889c9-2e50-4148-8dd3-2aa2db6df8f0
 
 	measure 'Loyalty AOV' = ```
 
-			VAR _SelectedTier = SELECTEDVALUE('Customer Loyalty Tiers'[SortOrder])
-			VAR _TierCustomers =
-			    FILTER(
-			        VALUES(dim_customer[customer_key]),
-			        VAR _Key = dim_customer[customer_key]
-			        VAR _Ord =
-			            CALCULATE(
-			                DISTINCTCOUNT(fact_sales[invoice_id]),
-			                fact_sales[quantity] > 0
-			            )
-			        VAR _Tier =
-			            SWITCH(
-			                TRUE(),
-			                _Ord = 1, 1,
-			                _Ord <= 4, 2,
-			                _Ord <= 10, 3,
-			                4
+			        VAR _SelectedTier = SELECTEDVALUE('Customer Loyalty Tiers'[SortOrder])
+			        VAR _TierCustomers =
+			            FILTER(
+			                VALUES(dim_customer[customer_id]),
+			                VAR _Key = dim_customer[customer_id]
+			                VAR _Ord =
+			                    CALCULATE(
+			                        DISTINCTCOUNT(fact_sales[invoice_id]),
+			                        fact_sales[quantity] > 0
+			                    )
+			                VAR _Tier =
+			                    SWITCH(
+			                        TRUE(),
+			                        _Ord = 1, 1,
+			                        _Ord <= 4, 2,
+			                        _Ord <= 10, 3,
+			                        4
+			                    )
+			                RETURN
+			                    NOT ISBLANK(_Key)
+			                        && _Ord > 0
+			                        && (ISBLANK(_SelectedTier) || _Tier = _SelectedTier)
 			            )
 			        RETURN
-			            NOT ISBLANK(_Key)
-			                && _Ord > 0
-			                && (ISBLANK(_SelectedTier) || _Tier = _SelectedTier)
-			    )
-			RETURN
-			    CALCULATE([Average Order Value], _TierCustomers)
-
+			            CALCULATE([Average Order Value], _TierCustomers)
 			```
 		lineageTag: b3b6916c-9564-4b36-a55a-d25f6f74ab05
 
@@ -544,32 +541,31 @@ table _Measures
 
 	measure 'Loyalty Return Rate %' = ```
 
-			VAR _SelectedTier = SELECTEDVALUE('Customer Loyalty Tiers'[SortOrder])
-			VAR _TierCustomers =
-			    FILTER(
-			        VALUES(dim_customer[customer_key]),
-			        VAR _Key = dim_customer[customer_key]
-			        VAR _Ord =
-			            CALCULATE(
-			                DISTINCTCOUNT(fact_sales[invoice_id]),
-			                fact_sales[quantity] > 0
-			            )
-			        VAR _Tier =
-			            SWITCH(
-			                TRUE(),
-			                _Ord = 1, 1,
-			                _Ord <= 4, 2,
-			                _Ord <= 10, 3,
-			                4
+			        VAR _SelectedTier = SELECTEDVALUE('Customer Loyalty Tiers'[SortOrder])
+			        VAR _TierCustomers =
+			            FILTER(
+			                VALUES(dim_customer[customer_id]),
+			                VAR _Key = dim_customer[customer_id]
+			                VAR _Ord =
+			                    CALCULATE(
+			                        DISTINCTCOUNT(fact_sales[invoice_id]),
+			                        fact_sales[quantity] > 0
+			                    )
+			                VAR _Tier =
+			                    SWITCH(
+			                        TRUE(),
+			                        _Ord = 1, 1,
+			                        _Ord <= 4, 2,
+			                        _Ord <= 10, 3,
+			                        4
+			                    )
+			                RETURN
+			                    NOT ISBLANK(_Key)
+			                        && _Ord > 0
+			                        && (ISBLANK(_SelectedTier) || _Tier = _SelectedTier)
 			            )
 			        RETURN
-			            NOT ISBLANK(_Key)
-			                && _Ord > 0
-			                && (ISBLANK(_SelectedTier) || _Tier = _SelectedTier)
-			    )
-			RETURN
-			    CALCULATE([Return Rate %], _TierCustomers)
-
+			            CALCULATE([Return Rate %], _TierCustomers)
 			```
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: fda2d397-f4b2-4610-a3e6-e914873a40e1
