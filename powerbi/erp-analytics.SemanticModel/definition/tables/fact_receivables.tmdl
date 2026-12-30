@@ -17,10 +17,21 @@ table fact_receivables
 				)
 
 	measure 'Overdue %' =
-			DIVIDE(
-					CALCULATE(SUM(fact_receivables[outstanding_amount_gbp]), fact_receivables[is_overdue] = TRUE()),
-					SUM(fact_receivables[outstanding_amount_gbp])
-			)
+
+			VAR _lastSale = CALCULATE(MAX(fact_sales[date_key]), REMOVEFILTERS())
+			VAR _unpaid =
+			    CALCULATE(
+			        SUM(fact_receivables[outstanding_amount_gbp]),
+			        fact_receivables[outstanding_amount_gbp] > 0
+			    )
+			VAR _overdue =
+			    CALCULATE(
+			        SUM(fact_receivables[outstanding_amount_gbp]),
+			        fact_receivables[outstanding_amount_gbp] > 0,
+			        fact_receivables[due_date_key] < _lastSale
+			    )
+			RETURN
+			    DIVIDE(_overdue + 0, _unpaid)
 		formatString: 0.0%;-0.0%;0.0%
 		lineageTag: 8ecb3fcc-7376-4ee1-8329-77fd14d66b56
 
