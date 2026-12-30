@@ -29,7 +29,8 @@ what they need to know, how each answer is measured, and the project's scope.
 | Slow-moving stock value | Value of stock with no sales in the last 90 days | Simulated stock |
 | Seasonal index | A month's units sold ÷ the average month's units sold | Real, with 12+ months |
 | Return rate % | Value of returns ÷ value of sales before returns | Real |
-| Accounts receivable and overdue % | Unpaid invoice amounts, and the share past due | Simulated payments |
+| Accounts receivable | Unpaid invoice amounts, minus refunds not yet paid out | Simulated payments |
+| Overdue % | Unpaid invoices due before the last sale date ÷ all unpaid invoices. Refunds are left out of both | Simulated payments |
 
 All KPIs follow the same rules: revenue excludes tax, only submitted documents count, dates are
 posting dates, and returns are subtracted from revenue.
